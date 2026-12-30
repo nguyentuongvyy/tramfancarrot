@@ -707,11 +707,146 @@
     let secretTapCount = 0;
     let secretTapTimer = null;
     let uploadedImageDataUrl = '';
-    let uploadedVideoDataUrl = '';
+    let uploadedVideoFile = null;
+    let uploadedVideoPreviewUrl = '';
+    let uploadedVideoMeta = null;
+    const videoUrlCache = new Map();
+    const failedVideoIds = new Set();
     let db = null;
     let useFirestore = false;
     let currentUser = null;
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'tram-fan-carrot';
+
+    // -------------------- INDEXEDDB VIDEO STORE --------------------
+    const MEDIA_DB_NAME = 'CarrotFanHubMediaDB';
+    const MEDIA_STORE_NAME = 'videos';
+    let mediaDbPromise = null;
+
+    function openMediaDB() {
+      if (mediaDbPromise) return mediaDbPromise;
+      mediaDbPromise = new Promise((resolve, reject) => {
+        if (typeof indexedDB === 'undefined') {
+          reject(new Error('IndexedDB không được hỗ trợ'));
+          return;
+        }
+        const request = indexedDB.open(MEDIA_DB_NAME, 1);
+        request.onupgradeneeded = (event) => {
+          const idb = event.target.result;
+          if (!idb.objectStoreNames.contains(MEDIA_STORE_NAME)) {
+            idb.createObjectStore(MEDIA_STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error('Không mở được IndexedDB'));
+      });
+      return mediaDbPromise;
+    }
+
+    async function saveVideoToIndexedDB(mediaId, file) {
+      const idb = await openMediaDB();
+      return new Promise((resolve, reject) => {
+        const tx = idb.transaction(MEDIA_STORE_NAME, 'readwrite');
+        const store = tx.objectStore(MEDIA_STORE_NAME);
+        store.put({
+          id: mediaId,
+          blob: file,
+          mimeType: file.type || 'video/mp4',
+          fileName: file.name || 'video.mp4',
+          size: file.size || 0,
+          savedAt: Date.now()
+        });
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error || new Error('Lỗi lưu video vào IndexedDB'));
+      });
+    }
+
+    async function getVideoFromIndexedDB(mediaId) {
+      if (!mediaId) return null;
+      const idb = await openMediaDB();
+      return new Promise((resolve, reject) => {
+        const tx = idb.transaction(MEDIA_STORE_NAME, 'readonly');
+        const store = tx.objectStore(MEDIA_STORE_NAME);
+        const req = store.get(mediaId);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error || new Error('Lỗi đọc video từ IndexedDB'));
+      });
+    }
+
+    async function deleteVideoFromIndexedDB(mediaId) {
+      if (!mediaId) return;
+      try {
+        const idb = await openMediaDB();
+        const tx = idb.transaction(MEDIA_STORE_NAME, 'readwrite');
+        tx.objectStore(MEDIA_STORE_NAME).delete(mediaId);
+      } catch (err) {
+        console.warn('Không thể xóa video khỏi IndexedDB:', err.message);
+      }
+    }
+
+    async function hydrateVideoUrls(list) {
+      const videoPosts = (list || []).filter((p) => p && p.type === 'video' && p.mediaId);
+      if (videoPosts.length === 0) return;
+
+      await Promise.all(videoPosts.map(async (post) => {
+        if (videoUrlCache.has(post.mediaId)) return;
+        try {
+          const record = await getVideoFromIndexedDB(post.mediaId);
+          if (record && record.blob) {
+            const url = URL.createObjectURL(record.blob);
+            videoUrlCache.set(post.mediaId, url);
+            failedVideoIds.delete(post.mediaId);
+          } else {
+            failedVideoIds.add(post.mediaId);
+          }
+        } catch (err) {
+          console.warn('Hydrate video lỗi:', err.message);
+          failedVideoIds.add(post.mediaId);
+        }
+      }));
+    }
+
+    function renderVideoPlayerMarkup(post, sizeClass = 'aspect-video w-full') {
+      const mediaId = post.mediaId || '';
+      const cachedUrl = mediaId ? videoUrlCache.get(mediaId) : '';
+      const directUrl = (!mediaId && post.mediaUrl && !post.mediaUrl.startsWith('blob:')) ? post.mediaUrl : '';
+      const src = cachedUrl || directUrl;
+      const missingNotice = `
+        <div class="${sizeClass} bg-slate-100 border border-slate-200 flex flex-col items-center justify-center p-4 text-center text-slate-500">
+          <i class="fa-solid fa-film text-2xl text-slate-400 mb-1.5"></i>
+          <div class="text-xs font-extrabold text-slate-600">Video không còn khả dụng trên thiết bị này</div>
+          <div class="text-[11px] font-medium text-slate-400 mt-0.5">${escapeHtml(post.fileName || 'Có thể mở ở thiết bị khác hoặc dữ liệu bộ nhớ đã bị xóa.')}</div>
+        </div>
+      `;
+
+      if (!src || (mediaId && failedVideoIds.has(mediaId))) {
+        return missingNotice;
+      }
+
+      const fallbackId = escapeHtml(post.id || mediaId || 'vid');
+      return `
+        <div id="vidWrap-${fallbackId}" class="${sizeClass} bg-slate-900 overflow-hidden relative">
+          <video controls playsinline webkit-playsinline preload="metadata" src="${escapeHtml(src)}"
+            onerror="handleVideoError('${escapeHtml(mediaId)}', '${fallbackId}', '${escapeHtml(post.fileName || '')}')"
+            class="w-full h-full object-cover"></video>
+        </div>
+      `;
+    }
+
+    window.handleVideoError = function(mediaId, wrapId, fileName) {
+      if (mediaId) {
+        failedVideoIds.add(mediaId);
+        videoUrlCache.delete(mediaId);
+      }
+      const wrap = document.getElementById(`vidWrap-${wrapId}`);
+      if (wrap) {
+        wrap.className = 'aspect-video w-full bg-slate-100 border border-slate-200 flex flex-col items-center justify-center p-4 text-center text-slate-500';
+        wrap.innerHTML = `
+          <i class="fa-solid fa-triangle-exclamation text-xl text-amber-500 mb-1"></i>
+          <div class="text-xs font-extrabold text-slate-600">Không thể phát video này</div>
+          <div class="text-[11px] font-medium text-slate-400 mt-0.5">${escapeHtml(fileName || 'Dữ liệu video không tồn tại trong bộ nhớ trình duyệt.')}</div>
+        `;
+      }
+    };
 
     // -------------------- FIREBASE INIT --------------------
     async function initFirebase() {
@@ -733,13 +868,14 @@
         useFirestore = true;
 
         const postsRef = collection(db, 'artifacts', appId, 'public', 'data', 'posts');
-        onSnapshot(postsRef, (snapshot) => {
+        onSnapshot(postsRef, async (snapshot) => {
           const fetched = [];
           snapshot.forEach((docSnap) => {
             fetched.push({ id: docSnap.id, ...docSnap.data() });
           });
           posts = fetched.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
           saveToStorage(STORAGE_POSTS_KEY, posts);
+          await hydrateVideoUrls(posts);
           renderAll();
         }, (err) => {
           console.warn('Firestore posts listener fallback:', err.message);
@@ -972,24 +1108,27 @@
       const previewEl = document.getElementById('videoPreviewEl');
       videoNameEl.textContent = file.name.length > 26 ? `${file.name.slice(0, 26)}...` : file.name;
 
-      // Use Object URL directly so large videos don't crash or exceed localStorage/Firestore quotas
-      try {
-        uploadedVideoDataUrl = URL.createObjectURL(file);
-        previewEl.src = uploadedVideoDataUrl;
-        previewBox.classList.remove('hidden');
-      } catch (err) {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          uploadedVideoDataUrl = ev.target.result;
-          previewEl.src = uploadedVideoDataUrl;
-          previewBox.classList.remove('hidden');
-        };
-        reader.readAsDataURL(file);
+      if (uploadedVideoPreviewUrl) {
+        URL.revokeObjectURL(uploadedVideoPreviewUrl);
       }
+      uploadedVideoFile = file;
+      uploadedVideoMeta = {
+        mimeType: file.type || 'video/mp4',
+        fileName: file.name || 'video.mp4',
+        size: file.size || 0
+      };
+      uploadedVideoPreviewUrl = URL.createObjectURL(file);
+      previewEl.src = uploadedVideoPreviewUrl;
+      previewBox.classList.remove('hidden');
     });
 
     window.clearUploadedVideo = function() {
-      uploadedVideoDataUrl = '';
+      if (uploadedVideoPreviewUrl) {
+        URL.revokeObjectURL(uploadedVideoPreviewUrl);
+      }
+      uploadedVideoFile = null;
+      uploadedVideoPreviewUrl = '';
+      uploadedVideoMeta = null;
       const input = document.getElementById('postVideoInput');
       const previewEl = document.getElementById('videoPreviewEl');
       const previewBox = document.getElementById('videoPreviewBox');
@@ -1012,32 +1151,45 @@
       const type = document.getElementById('postType').value;
 
       if (!author || !content) return;
-      if (type === 'video' && !uploadedVideoDataUrl) {
+      if (type === 'video' && !uploadedVideoFile) {
         showToast('Bạn chưa chọn video từ thiết bị để tải lên nè!', 'error');
         return;
       }
 
-      const mediaUrl = type === 'story'
-        ? ''
-        : type === 'video'
-          ? uploadedVideoDataUrl
-          : (uploadedImageDataUrl || document.getElementById('postMediaUrl').value.trim());
-
-      const newPost = {
-        author,
-        title: title || `Chia sẻ từ ${author}`,
-        content,
-        type,
-        mediaUrl,
-        status: 'pending',
-        likes: 0,
-        createdAt: Date.now()
-      };
-
       const btn = document.getElementById('submitPostBtn');
       btn.disabled = true;
 
+      let mediaId = '';
+      let mimeType = '';
+      let fileName = '';
+      let mediaUrl = '';
+
       try {
+        if (type === 'video' && uploadedVideoFile) {
+          mediaId = `vid-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+          mimeType = uploadedVideoMeta?.mimeType || uploadedVideoFile.type || 'video/mp4';
+          fileName = uploadedVideoMeta?.fileName || uploadedVideoFile.name || 'video.mp4';
+          await saveVideoToIndexedDB(mediaId, uploadedVideoFile);
+          videoUrlCache.set(mediaId, URL.createObjectURL(uploadedVideoFile));
+          failedVideoIds.delete(mediaId);
+        } else if (type === 'image') {
+          mediaUrl = uploadedImageDataUrl || document.getElementById('postMediaUrl').value.trim();
+        }
+
+        const newPost = {
+          author,
+          title: title || `Chia sẻ từ ${author}`,
+          content,
+          type,
+          mediaId,
+          mimeType,
+          fileName,
+          mediaUrl: type === 'image' ? mediaUrl : '',
+          status: 'pending',
+          likes: 0,
+          createdAt: Date.now()
+        };
+
         if (useFirestore && currentUser) {
           const postsRef = collection(db, 'artifacts', appId, 'public', 'data', 'posts');
           await addDoc(postsRef, newPost);
@@ -1052,10 +1204,8 @@
         selectPostType('image');
         showToast('Đã gửi bài thành công! Chờ Admin duyệt nhé 🥕');
       } catch (err) {
-        posts.unshift({ id: `local-${Date.now()}`, ...newPost });
-        saveToStorage(STORAGE_POSTS_KEY, posts);
-        renderAll();
-        showToast('Đã gửi bài thành công! Chờ Admin duyệt nhé 🥕');
+        console.error('Submit post error:', err);
+        showToast('Không thể lưu video vào bộ nhớ trình duyệt. Hãy thử lại!', 'error');
       } finally {
         btn.disabled = false;
       }
@@ -1103,10 +1253,10 @@
 
         const yt = post.type === 'video' ? getYouTubeEmbedUrl(post.mediaUrl) : null;
         let mediaHtml = '';
-        if (post.type === 'video' && post.mediaUrl) {
+        if (post.type === 'video') {
           mediaHtml = yt
             ? `<div class="aspect-video w-full bg-slate-900 overflow-hidden"><iframe src="${yt}" class="w-full h-full" allowfullscreen loading="lazy"></iframe></div>`
-            : `<div class="aspect-video w-full bg-slate-900 overflow-hidden"><video controls playsinline preload="metadata" src="${escapeHtml(post.mediaUrl)}" class="w-full h-full object-cover"></video></div>`;
+            : renderVideoPlayerMarkup(post, 'aspect-video w-full');
         } else if (post.type === 'image' && post.mediaUrl) {
           mediaHtml = `<div class="aspect-[16/10] w-full bg-sky-50 overflow-hidden cursor-pointer" onclick="openDetailModal('${escapeHtml(post.id)}')">
             <img src="${escapeHtml(post.mediaUrl)}" alt="${escapeHtml(post.title)}" onerror="this.src='https://placehold.co/600x375/FFD1DC/EA580C?text=Tram+Fan+Carrot'" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
@@ -1174,10 +1324,10 @@
       if (!post) return;
       const yt = post.type === 'video' ? getYouTubeEmbedUrl(post.mediaUrl) : null;
       let mediaHtml = '';
-      if (post.type === 'video' && post.mediaUrl) {
+      if (post.type === 'video') {
         mediaHtml = yt
           ? `<div class="aspect-video w-full rounded-2xl overflow-hidden bg-slate-900 mb-4"><iframe src="${yt}" class="w-full h-full" allowfullscreen></iframe></div>`
-          : `<div class="aspect-video w-full rounded-2xl overflow-hidden bg-slate-900 mb-4"><video controls playsinline src="${escapeHtml(post.mediaUrl)}" class="w-full h-full object-cover"></video></div>`;
+          : `<div class="rounded-2xl overflow-hidden mb-4">${renderVideoPlayerMarkup(post, 'aspect-video w-full')}</div>`;
       } else if (post.type === 'image' && post.mediaUrl) {
         mediaHtml = `<img src="${escapeHtml(post.mediaUrl)}" onerror="this.src='https://placehold.co/600x375/FFD1DC/EA580C?text=Tram+Fan+Carrot'" class="w-full max-h-80 object-cover rounded-2xl mb-4" />`;
       }
@@ -1405,6 +1555,15 @@
         showToast('Bạn không có quyền xóa bài viết!', 'error');
         return;
       }
+      const target = posts.find((p) => p.id === id);
+      if (target?.mediaId) {
+        await deleteVideoFromIndexedDB(target.mediaId);
+        const cached = videoUrlCache.get(target.mediaId);
+        if (cached) {
+          URL.revokeObjectURL(cached);
+          videoUrlCache.delete(target.mediaId);
+        }
+      }
       posts = posts.filter((p) => p.id !== id);
       saveToStorage(STORAGE_POSTS_KEY, posts);
       renderAll();
@@ -1589,10 +1748,10 @@
         let thumb = '';
         if (post.type === 'image' && post.mediaUrl) {
           thumb = `<img src="${escapeHtml(post.mediaUrl)}" onerror="this.src='https://placehold.co/240x160/FFD1DC/EA580C?text=IMG'" class="w-full sm:w-44 h-32 object-cover rounded-2xl border border-slate-100 shrink-0" />`;
-        } else if (post.type === 'video' && post.mediaUrl) {
+        } else if (post.type === 'video') {
           thumb = yt
             ? `<div class="w-full sm:w-44 h-32 rounded-2xl overflow-hidden bg-slate-900 shrink-0"><iframe src="${yt}" class="w-full h-full"></iframe></div>`
-            : `<div class="w-full sm:w-44 h-32 rounded-2xl overflow-hidden bg-slate-900 shrink-0"><video controls playsinline preload="metadata" src="${escapeHtml(post.mediaUrl)}" class="w-full h-full object-cover"></video></div>`;
+            : `<div class="w-full sm:w-44 h-32 rounded-2xl overflow-hidden bg-slate-900 shrink-0">${renderVideoPlayerMarkup(post, 'w-full h-full')}</div>`;
         }
 
         const actions = currentAdminSub === 'pending'
@@ -1638,10 +1797,14 @@
     }
 
     // -------------------- BOOT --------------------
-    createPetals();
-    applySettingsToUI();
-    renderAll();
-    initFirebase();
+    async function bootApp() {
+      createPetals();
+      applySettingsToUI();
+      await hydrateVideoUrls(posts);
+      renderAll();
+      initFirebase();
+    }
+    bootApp();
   </script>
 </body>
 </html>
