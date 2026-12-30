@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trạm Fan Carrot🥕 - Góc Nhỏ Đáng Yêu</title>
+  <title>Trạm Fan Carrot🥕 - Trạm Fan Đáng Yêu</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Quicksand & Nunito -->
@@ -22,15 +22,15 @@
             body: ['Quicksand', 'Nunito', 'sans-serif'],
           },
           colors: {
-            carrot: '#FF7A2F',
-            carrotSoft: '#FFF1E6',
             skySoft: '#E3F4FF',
             sakura: '#FFD1DC',
+            carrot: '#FF8C42',
             leafSoft: '#C8F2D1',
             fb: '#1877F2',
           },
           boxShadow: {
-            soft: '0 10px 30px -5px rgba(255, 122, 47, 0.22)',
+            soft: '0 10px 30px -5px rgba(255, 140, 66, 0.22)',
+            pinkSoft: '0 10px 25px -5px rgba(255, 133, 162, 0.28)',
             card: '0 8px 24px rgba(15, 23, 42, 0.06)',
           }
         }
@@ -41,41 +41,78 @@
   <style>
     body {
       font-family: 'Quicksand', 'Nunito', sans-serif;
-      background: linear-gradient(180deg, #FFF3E8 0%, #FFF9FB 45%, #FFFDF8 100%);
+      background: linear-gradient(180deg, #E3F4FF 0%, #FFF5F8 45%, #FFFDF8 100%);
       color: #334155;
       overflow-x: hidden;
       min-height: 100vh;
     }
-    h1, h2, h3, .font-heading { font-family: 'Nunito', 'Quicksand', sans-serif; }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Nunito', 'Quicksand', sans-serif;
+    }
+
     @keyframes floatSlow {
       0%, 100% { transform: translateX(0px) translateY(0px); }
-      50% { transform: translateX(16px) translateY(-6px); }
+      50% { transform: translateX(18px) translateY(-6px); }
     }
     @keyframes floatReverse {
       0%, 100% { transform: translateX(0px) translateY(0px); }
-      50% { transform: translateX(-14px) translateY(5px); }
+      50% { transform: translateX(-16px) translateY(5px); }
     }
     .cloud-1 { animation: floatSlow 9s ease-in-out infinite; }
     .cloud-2 { animation: floatReverse 11s ease-in-out infinite; }
-    .petals-layer { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+
+    .petals-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
     .petal {
-      position: absolute; top: -20px; width: 12px; height: 10px;
-      background: radial-gradient(circle at 30% 30%, #ffe8d6 0%, #ff9d5c 100%);
-      border-radius: 150% 0 150% 0; opacity: 0.55; animation: fall linear infinite;
+      position: absolute;
+      top: -20px;
+      width: 14px;
+      height: 10px;
+      background: radial-gradient(circle at 30% 30%, #ffe6ed 0%, #ff9eb5 100%);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.72;
+      animation: fall linear infinite;
     }
     @keyframes fall {
       0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
-      12% { opacity: 0.7; }
-      90% { opacity: 0.5; }
-      100% { transform: translateY(105vh) translateX(60px) rotate(360deg); opacity: 0; }
+      12% { opacity: 0.8; }
+      90% { opacity: 0.65; }
+      100% { transform: translateY(105vh) translateX(70px) rotate(360deg); opacity: 0; }
     }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+    .lantern-sway {
+      transform-origin: top center;
+      animation: sway 3.8s ease-in-out infinite;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FFF5F8; }
+    ::-webkit-scrollbar-thumb { background: #FFC2D4; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF94B2; }
+
     .glass-nav {
       background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
-    .text-stroke-title { text-shadow: 0 4px 0 #c2410c, 0 8px 20px rgba(194, 65, 12, 0.28); }
-    .fade-in { animation: fadeIn 0.3s ease forwards; }
+
+    .text-stroke-title {
+      text-shadow: 0 4px 0 #ea580c, 0 8px 20px rgba(234, 88, 12, 0.25);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s ease forwards;
+    }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -84,62 +121,62 @@
 </head>
 <body class="relative">
 
-  <!-- Falling Carrot Blossoms -->
+  <!-- Falling Sakura Petals Layer -->
   <div id="petalsLayer" class="petals-layer" aria-hidden="true"></div>
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 glass-nav border-b border-orange-100 shadow-sm">
+  <!-- Navbar (Admin/QTV button intentionally hidden; use triple-tap footer or Ctrl+Shift+A) -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-sky-100/80 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <!-- Brand -->
-      <button onclick="switchTab('home')" class="flex items-center gap-2.5 group focus:outline-none">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-orange-400 to-amber-300 flex items-center justify-center text-xl shadow-soft group-hover:scale-105 transition-transform">
-          🥕
+      <button type="button" onclick="switchTab('home')" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-orange-400 to-pink-300 flex items-center justify-center text-white text-xl shadow-soft group-hover:scale-105 transition-transform">
+          <span aria-hidden="true">🥕</span>
         </div>
         <div class="text-left leading-tight">
-          <div class="font-heading font-black text-base sm:text-lg text-orange-600 tracking-tight">Trạm Fan Carrot🥕</div>
-          <div class="text-[11px] font-bold text-emerald-600 hidden sm:block">Góc nhỏ đáng yêu ✨</div>
+          <div class="font-heading font-black text-base sm:text-xl text-sky-700 tracking-tight">Trạm Fan Carrot🥕</div>
+          <div class="text-[11px] font-bold text-pink-500 hidden sm:block">Góc Fan Đáng Yêu ✨</div>
         </div>
       </button>
 
-      <!-- Main Nav (Admin/QTV button intentionally hidden) -->
-      <nav class="flex items-center bg-orange-50/90 p-1 rounded-2xl border border-orange-100 gap-1">
-        <button id="navHomeBtn" onclick="switchTab('home')"
-          class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-white text-orange-600 shadow-sm">
+      <!-- Main Nav -->
+      <nav class="flex items-center bg-sky-50/90 p-1 rounded-2xl border border-sky-100 gap-1">
+        <button type="button" id="navHomeBtn" onclick="switchTab('home')"
+          class="px-3.5 sm:px-5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 bg-white text-sky-600 shadow-sm">
           <i class="fa-solid fa-house"></i>
           <span>Trang Chủ</span>
         </button>
-
-        <!-- Member Auth Button -->
-        <button id="navAuthBtn" onclick="openAuthOrProfileModal()"
-          class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-slate-600 hover:text-orange-600 hover:bg-white/70">
-          <i class="fa-solid fa-user"></i>
+        <button type="button" id="navAuthBtn" onclick="openAuthModal('login')"
+          class="px-3 sm:px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 text-slate-600 hover:text-orange-500 hover:bg-white/70">
+          <span id="navAuthAvatarWrap" class="hidden w-5 h-5 rounded-full overflow-hidden items-center justify-center bg-orange-200 text-orange-800 text-[10px] font-black shrink-0"></span>
+          <i id="navAuthIcon" class="fa-solid fa-user-check"></i>
           <span id="navAuthLabel">Đăng nhập</span>
         </button>
+        <button type="button" id="navProfileBtn" onclick="openProfileModal()"
+          class="hidden px-3 sm:px-4 py-2 rounded-xl text-sm font-bold transition-all items-center gap-1.5 text-pink-600 bg-pink-50 hover:bg-pink-100 border border-pink-200">
+          <i class="fa-solid fa-id-badge"></i>
+          <span>Hồ sơ của tôi</span>
+        </button>
+        <span id="navPendingBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[11px] font-extrabold items-center justify-center" title="Bài chờ duyệt">0</span>
       </nav>
 
-      <!-- Quick Action Links (Desktop) -->
+      <!-- Quick Action Pills (Desktop) -->
       <div class="hidden md:flex items-center gap-2">
         <a id="navTiktokLink" href="https://tiktok.com" target="_blank" rel="noopener noreferrer"
-          class="w-9 h-9 rounded-xl bg-slate-900/10 text-slate-900 hover:bg-slate-900 hover:text-white flex items-center justify-center transition-all" title="Group TikTok">
+          class="w-9 h-9 rounded-xl bg-slate-900 text-white hover:bg-slate-800 flex items-center justify-center transition-all shadow-sm" title="Group TikTok">
           <i class="fa-brands fa-tiktok"></i>
         </a>
         <a id="navFbLink" href="https://facebook.com" target="_blank" rel="noopener noreferrer"
           class="w-9 h-9 rounded-xl bg-fb/10 text-fb hover:bg-fb hover:text-white flex items-center justify-center transition-all" title="Group Facebook">
           <i class="fa-brands fa-facebook-f"></i>
         </a>
-        <button onclick="openDonateModal()"
-          class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-400 to-pink-400 text-white font-bold text-xs shadow-soft hover:opacity-95 active:scale-95 transition-all flex items-center gap-1.5">
+        <button type="button" onclick="openDonateModal()"
+          class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-400 to-pink-400 text-white font-bold text-xs shadow-pinkSoft hover:opacity-95 active:scale-95 transition-all flex items-center gap-1.5">
           <i class="fa-solid fa-heart"></i>
           <span>Donate</span>
         </button>
       </div>
     </div>
   </header>
-
-  <!-- Sync Status Banner (shows clearly if Firebase is not configured) -->
-  <div id="localModeBanner" class="hidden relative z-20 bg-amber-50 border-b border-amber-200 px-4 py-2 text-center text-xs font-bold text-amber-800">
-    ⚠️ Đang chạy chế độ cục bộ (chưa điền <code>FIREBASE_CONFIG</code> thật) — dữ liệu hiện chỉ lưu trên thiết bị này.
-  </div>
 
   <!-- Main Content -->
   <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-20">
@@ -148,50 +185,77 @@
     <section id="homeView" class="fade-in pt-5 sm:pt-7">
 
       <!-- Hero Banner -->
-      <div class="relative rounded-3xl overflow-hidden shadow-soft border-4 border-white bg-gradient-to-b from-[#FF9A56] via-[#FFC594] to-[#E3F9E5] min-h-[260px] sm:min-h-[300px] flex flex-col items-center justify-center text-center px-5 py-9">
-        <svg class="cloud-1 absolute top-5 left-4 sm:left-10 w-24 sm:w-32 opacity-80 text-white fill-current pointer-events-none" viewBox="0 0 120 60">
+      <div class="relative rounded-3xl overflow-hidden shadow-soft border-4 border-white bg-gradient-to-b from-[#A8DBFF] via-[#E3F4FF] to-[#FFD1DC] min-h-[290px] sm:min-h-[340px] flex flex-col items-center justify-center text-center px-5 py-10">
+        <!-- SVG Clouds -->
+        <svg class="cloud-1 absolute top-5 left-4 sm:left-10 w-24 sm:w-36 opacity-85 text-white fill-current pointer-events-none" viewBox="0 0 120 60">
           <path d="M25,50 H95 A20,20 0 0,0 95,15 A26,26 0 0,0 48,10 A20,20 0 0,0 25,50 Z" />
         </svg>
-        <svg class="cloud-2 absolute top-8 right-4 sm:right-12 w-24 sm:w-36 opacity-75 text-white fill-current pointer-events-none" viewBox="0 0 120 60">
+        <svg class="cloud-2 absolute top-10 right-4 sm:right-12 w-28 sm:w-40 opacity-80 text-white fill-current pointer-events-none" viewBox="0 0 120 60">
           <path d="M25,50 H95 A20,20 0 0,0 95,15 A26,26 0 0,0 48,10 A20,20 0 0,0 25,50 Z" />
         </svg>
 
-        <div class="relative z-10 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 text-orange-600 font-extrabold text-xs sm:text-sm shadow-sm mb-3">
-          <span>🥕</span>
-          <span>Góc nhỏ của gia đình Carrot</span>
-          <span>✨</span>
+        <!-- Hanging Lanterns -->
+        <div class="hidden sm:block absolute top-0 left-12 lantern-sway">
+          <div class="w-0.5 h-8 bg-amber-800/40 mx-auto"></div>
+          <div class="w-9 h-11 rounded-2xl bg-gradient-to-b from-orange-400 to-amber-500 border-2 border-amber-200 shadow-md flex items-center justify-center text-white text-xs">
+            <i class="fa-solid fa-star"></i>
+          </div>
+        </div>
+        <div class="hidden sm:block absolute top-0 right-14 lantern-sway" style="animation-delay: -1.4s;">
+          <div class="w-0.5 h-11 bg-amber-800/40 mx-auto"></div>
+          <div class="w-8 h-10 rounded-2xl bg-gradient-to-b from-pink-300 to-rose-400 border-2 border-pink-100 shadow-md flex items-center justify-center text-white text-xs">
+            <i class="fa-solid fa-heart"></i>
+          </div>
         </div>
 
-        <h1 class="relative z-10 font-heading font-black text-4xl sm:text-6xl text-white tracking-wide text-stroke-title select-none">
-          Trạm Fan Carrot🥕
-        </h1>
+        <div class="absolute -bottom-3 -left-3 w-36 h-24 rounded-tr-[60px] bg-leafSoft/80 border-t-4 border-white/60 pointer-events-none"></div>
+        <div class="absolute -bottom-3 -right-3 w-40 h-24 rounded-tl-[60px] bg-leafSoft/80 border-t-4 border-white/60 pointer-events-none"></div>
 
-        <p class="relative z-10 mt-3 max-w-xl text-slate-700 font-bold text-sm sm:text-base bg-white/75 backdrop-blur-sm px-4 py-2 rounded-2xl">
-          Nơi lưu giữ khoảnh khắc đáng yêu, ảnh đẹp, video kỷ niệm và lời nhắn ngọt ngào gửi tới Carrot!
+        <!-- Cute Badge -->
+        <div class="relative z-10 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 text-pink-500 font-extrabold text-xs sm:text-sm shadow-sm mb-3">
+          <span>🌸</span>
+          <span>Góc nhỏ của những chiếc fan Carrot đáng yêu</span>
+          <span>🥕</span>
+        </div>
+
+        <!-- Title -->
+        <div class="relative z-10 flex items-center justify-center">
+          <h1 class="font-heading font-black text-4xl sm:text-6xl md:text-7xl text-white tracking-wide text-stroke-title select-none relative px-4">
+            Trạm Fan Carrot🥕
+          </h1>
+        </div>
+
+        <p class="relative z-10 mt-3 max-w-xl text-slate-700 font-bold text-sm sm:text-base bg-white/70 backdrop-blur-sm px-4 py-2 rounded-2xl">
+          Nơi lưu giữ khoảnh khắc hài hước, fanart xịn xò, video kỷ niệm và những lời tâm sự ngọt ngào gửi tới Trạm Fan Carrot🥕!
         </p>
+
+        <div class="relative z-10 mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100/90 border border-white text-emerald-700 font-bold text-xs shadow-sm">
+          <span>🥕</span>
+          <span>“Chúc cả nhà Carrot luôn vui vẻ và tràn đầy năng lượng nha!”</span>
+        </div>
       </div>
 
-      <!-- Highlight Community Buttons -->
+      <!-- Highlight Action Buttons -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mt-5">
         <a id="heroTiktokLink" href="https://tiktok.com" target="_blank" rel="noopener noreferrer"
-          class="flex items-center justify-center gap-3 py-3.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-heading font-extrabold shadow-md hover:-translate-y-0.5 transition-all">
-          <i class="fa-brands fa-tiktok text-xl"></i>
-          <span>Tham gia Group TikTok</span>
+          class="flex items-center justify-center gap-3 py-3.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-heading font-extrabold shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all border-b-2 border-[#FE2C55]">
+          <i class="fa-brands fa-tiktok text-xl text-[#25F4EE]"></i>
+          <span>Group TikTok</span>
         </a>
         <a id="heroFbLink" href="https://facebook.com" target="_blank" rel="noopener noreferrer"
-          class="flex items-center justify-center gap-3 py-3.5 px-5 rounded-2xl bg-fb hover:bg-[#1465d8] text-white font-heading font-extrabold shadow-md hover:-translate-y-0.5 transition-all">
+          class="flex items-center justify-center gap-3 py-3.5 px-5 rounded-2xl bg-fb hover:bg-[#1465d8] text-white font-heading font-extrabold shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all">
           <i class="fa-brands fa-facebook text-xl"></i>
-          <span>Tham gia Group FB</span>
+          <span>Group Facebook</span>
         </a>
-        <button onclick="openDonateModal()"
-          class="flex items-center justify-center gap-3 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-orange-400 via-pink-400 to-amber-400 hover:opacity-95 text-white font-heading font-extrabold shadow-soft hover:-translate-y-0.5 transition-all">
+        <button type="button" onclick="openDonateModal()"
+          class="flex items-center justify-center gap-3 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-orange-400 via-pink-400 to-rose-400 hover:opacity-95 text-white font-heading font-extrabold shadow-pinkSoft hover:-translate-y-0.5 active:translate-y-0 transition-all">
           <i class="fa-solid fa-mug-hot text-xl"></i>
-          <span>Ủng hộ / Donate</span>
+          <span>Donate</span>
         </button>
       </div>
 
       <!-- Submit Post Section -->
-      <div class="mt-8 bg-white rounded-3xl border border-orange-100 shadow-card p-5 sm:p-7">
+      <div class="mt-8 bg-white rounded-3xl border border-pink-100 shadow-card p-5 sm:p-7">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
           <div>
             <h2 class="font-heading font-black text-xl sm:text-2xl text-slate-800 flex items-center gap-2">
@@ -200,30 +264,49 @@
               </span>
               Đăng bài chia sẻ cùng Trạm Fan Carrot🥕
             </h2>
-            <p class="text-sm text-slate-500 font-semibold mt-1">Đăng nhập tài khoản để gửi bài. Bài viết sẽ được QTV duyệt trước khi hiện công khai!</p>
+            <p class="text-sm text-slate-500 font-semibold mt-1">Bài viết thật của bạn sẽ được gửi tới Admin duyệt trước khi hiển thị công khai nhé!</p>
           </div>
-          <div id="composerUserBadge" class="hidden items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
-            <span id="composerUserName"></span>
-          </div>
+          <span class="self-start sm:self-center text-xs font-bold px-3 py-1.5 rounded-full bg-amber-50 text-amber-600 border border-amber-200">
+            ⏳ Duyệt nhanh cực cute
+          </span>
         </div>
 
-        <!-- Prompt to login if not logged in -->
-        <div id="postLoginPrompt" class="rounded-2xl bg-orange-50 border border-orange-200 p-5 text-center space-y-3">
-          <div class="text-3xl">🥕</div>
-          <p class="font-bold text-slate-700 text-sm">Bạn cần đăng nhập hoặc đăng ký tài khoản thành viên để đăng bài nhé!</p>
-          <button type="button" onclick="openAuthModal('login')"
-            class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-orange-400 to-pink-400 text-white font-heading font-extrabold shadow-soft hover:opacity-95 transition">
-            Đăng nhập / Đăng ký ngay
-          </button>
-        </div>
+        <form id="postForm" class="space-y-4">
+          <div id="authGateBanner" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div id="gateAvatarWrap" class="hidden w-9 h-9 rounded-full overflow-hidden items-center justify-center bg-orange-200 text-orange-800 font-black text-xs shrink-0 border border-white shadow-sm"></div>
+              <div class="text-xs sm:text-sm font-bold text-amber-800 min-w-0">
+                <div id="authGateText" class="truncate">Bạn cần đăng nhập hoặc đăng ký tài khoản để đăng bài chia sẻ thật cho Trạm Fan Carrot🥕.</div>
+                <div id="authGateBio" class="hidden text-[11px] font-semibold text-pink-600 truncate"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" id="gateLoginBtn" onclick="openAuthModal('login')"
+                class="px-3.5 py-2 rounded-xl bg-orange-400 hover:bg-orange-500 text-white font-extrabold text-xs transition">
+                Đăng nhập
+              </button>
+              <button type="button" id="gateProfileBtn" onclick="openProfileModal()"
+                class="hidden px-3.5 py-2 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-extrabold text-xs transition">
+                Hồ sơ của tôi
+              </button>
+              <button type="button" id="gateLogoutBtn" onclick="logoutMember()"
+                class="hidden px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 font-extrabold text-xs transition">
+                Đăng xuất
+              </button>
+            </div>
+          </div>
 
-        <form id="postForm" class="hidden space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="postAuthor" class="block text-sm font-bold text-slate-700 mb-1.5">Họ và tên người đăng <span class="text-rose-500">*</span></label>
+              <input id="postAuthor" type="text" required readonly placeholder="Đăng nhập để tự động điền họ tên..."
+                class="w-full px-4 py-3 rounded-2xl bg-slate-100 border border-sky-100 focus:border-orange-400 focus:bg-white focus:outline-none transition font-semibold text-sm text-slate-600" />
+            </div>
             <div>
               <label class="block text-sm font-bold text-slate-700 mb-1.5">Loại bài chia sẻ</label>
               <div class="grid grid-cols-3 gap-2">
                 <button type="button" data-type="image" onclick="selectPostType('image')"
-                  class="post-type-btn py-2.5 rounded-2xl border-2 border-orange-400 bg-orange-50 text-orange-600 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+                  class="post-type-btn py-2.5 rounded-2xl border-2 border-pink-400 bg-pink-50 text-pink-600 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
                   <i class="fa-solid fa-image"></i> Ảnh
                 </button>
                 <button type="button" data-type="video" onclick="selectPostType('video')"
@@ -237,72 +320,71 @@
               </div>
               <input id="postType" type="hidden" value="image" />
             </div>
-
-            <div>
-              <label class="block text-sm font-bold text-slate-700 mb-1.5">Tiêu đề ngắn</label>
-              <input id="postTitle" type="text" placeholder="VD: Khoảnh khắc siêu đáng yêu của Carrot ✨"
-                class="w-full px-4 py-2.5 rounded-2xl bg-orange-50/40 border border-orange-100 focus:border-orange-400 focus:bg-white focus:outline-none transition font-semibold text-sm" />
-            </div>
           </div>
 
           <div>
-            <label class="block text-sm font-bold text-slate-700 mb-1.5">Nội dung / Lời nhắn <span class="text-rose-500">*</span></label>
-            <textarea id="postContent" rows="3" required placeholder="Chia sẻ cảm nghĩ, kỷ niệm hoặc lời chúc gửi đến Carrot..."
-              class="w-full px-4 py-3 rounded-2xl bg-orange-50/40 border border-orange-100 focus:border-orange-400 focus:bg-white focus:outline-none transition font-semibold text-sm resize-none"></textarea>
+            <label for="postTitle" class="block text-sm font-bold text-slate-700 mb-1.5">Tiêu đề ngắn</label>
+            <input id="postTitle" type="text" placeholder="VD: Fanart mình vẽ tặng Trạm Fan Carrot🥕 nè ✨"
+              class="w-full px-4 py-3 rounded-2xl bg-sky-50/50 border border-sky-100 focus:border-orange-400 focus:bg-white focus:outline-none transition font-semibold text-sm" />
           </div>
 
-          <!-- Image Input Group -->
-          <div id="imageInputGroup" class="p-4 rounded-2xl bg-orange-50/50 border border-orange-100 space-y-3">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
+          <div>
+            <label for="postContent" class="block text-sm font-bold text-slate-700 mb-1.5">Nội dung / Lời nhắn <span class="text-rose-500">*</span></label>
+            <textarea id="postContent" rows="3" required placeholder="Chia sẻ cảm nghĩ, kỷ niệm hoặc lời chúc gửi đến Trạm Fan Carrot🥕..."
+              class="w-full px-4 py-3 rounded-2xl bg-sky-50/50 border border-sky-100 focus:border-orange-400 focus:bg-white focus:outline-none transition font-semibold text-sm resize-none"></textarea>
+          </div>
+
+          <!-- Media URL / Upload Area -->
+          <div id="mediaInputGroup" class="p-4 rounded-2xl bg-gradient-to-r from-sky-50/80 to-pink-50/60 border border-sky-100 space-y-3">
+            <!-- Image Controls -->
+            <div id="imageInputWrap" class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
               <div>
-                <label class="block text-xs font-bold text-slate-600 mb-1">Dán link ảnh (JPG, PNG, GIF...)</label>
-                <input id="postImageUrl" type="url" placeholder="https://..."
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-orange-100 focus:border-orange-300 focus:outline-none text-sm font-medium" />
+                <label id="mediaUrlLabel" for="postMediaUrl" class="block text-xs font-bold text-slate-600 mb-1">Dán link ảnh (JPG, PNG, GIF...)</label>
+                <input id="postMediaUrl" type="url" placeholder="https://..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sky-100 focus:border-pink-300 focus:outline-none text-sm font-medium" />
               </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-600 mb-1">Hoặc tải ảnh từ thiết bị</label>
-                <label class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white border-2 border-dashed border-orange-200 hover:border-orange-400 text-orange-600 font-bold text-sm cursor-pointer transition">
+              <div id="fileUploadWrap">
+                <label class="block text-xs font-bold text-slate-600 mb-1">Hoặc tải ảnh từ máy (&lt; 1.5MB)</label>
+                <label class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white border-2 border-dashed border-pink-200 hover:border-pink-400 text-pink-500 font-bold text-sm cursor-pointer transition">
                   <i class="fa-solid fa-cloud-arrow-up"></i>
-                  <span id="uploadImageName">Chọn ảnh...</span>
-                  <input id="postImageInput" type="file" accept="image/*" class="hidden" />
+                  <span id="uploadFileName">Chọn ảnh cute...</span>
+                  <input id="postFileInput" type="file" accept="image/*" class="hidden" />
                 </label>
               </div>
             </div>
-            <div id="imagePreviewBox" class="hidden pt-1">
+            <!-- Video Device Upload Controls (No YouTube URL) -->
+            <div id="videoUploadWrap" class="hidden space-y-2">
+              <label class="block text-xs font-bold text-slate-600">Tải video trực tiếp từ thiết bị (MP4, WebM, MOV...)</label>
+              <label class="flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl bg-white border-2 border-dashed border-sky-200 hover:border-sky-400 text-sky-600 font-bold text-sm cursor-pointer transition">
+                <i class="fa-solid fa-video text-base"></i>
+                <span id="uploadVideoFileName" class="truncate max-w-xs">Chọn video từ thiết bị...</span>
+                <input id="postVideoInput" type="file" accept="video/*" class="hidden" />
+              </label>
+            </div>
+            <!-- Image Preview -->
+            <div id="mediaPreviewBox" class="hidden pt-2">
               <div class="relative inline-block">
-                <img id="imagePreviewImg" src="" alt="Xem trước" class="max-h-48 rounded-2xl border-2 border-white shadow-sm object-cover" />
+                <img id="mediaPreviewImg" src="" alt="Xem trước" class="max-h-48 rounded-2xl border-2 border-white shadow-sm object-cover" />
                 <button type="button" onclick="clearUploadedImage()" class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-rose-500 text-white text-xs shadow flex items-center justify-center hover:bg-rose-600">
                   <i class="fa-solid fa-xmark"></i>
                 </button>
               </div>
             </div>
-          </div>
-
-          <!-- Video Upload Group (Device Only, No Size Limit) -->
-          <div id="videoInputGroup" class="hidden p-4 rounded-2xl bg-sky-50/70 border border-sky-100 space-y-3">
-            <label class="block text-xs font-bold text-slate-700">Tải video trực tiếp từ thiết bị (MP4, MOV, WebM...)</label>
-            <label class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white border-2 border-dashed border-sky-300 hover:border-sky-500 text-sky-600 font-bold text-sm cursor-pointer transition">
-              <i class="fa-solid fa-film"></i>
-              <span id="uploadVideoName">Chọn video từ thiết bị...</span>
-              <input id="postVideoInput" type="file" accept="video/*" class="hidden" />
-            </label>
-            <div id="videoPreviewBox" class="hidden pt-1">
-              <div class="relative max-w-md">
-                <video id="videoPreviewEl" controls playsinline webkit-playsinline preload="metadata" class="w-full max-h-60 rounded-2xl bg-slate-900 border-2 border-white shadow-sm"></video>
+            <!-- Video Preview -->
+            <div id="videoPreviewBox" class="hidden pt-2">
+              <div class="relative inline-block w-full max-w-md">
+                <video id="videoPreviewEl" controls playsinline preload="metadata" class="w-full max-h-56 rounded-2xl border-2 border-white shadow-sm bg-slate-900 object-cover"></video>
                 <button type="button" onclick="clearUploadedVideo()" class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-rose-500 text-white text-xs shadow flex items-center justify-center hover:bg-rose-600">
                   <i class="fa-solid fa-xmark"></i>
                 </button>
               </div>
             </div>
-            <p class="text-[11px] font-semibold text-slate-500">
-              💡 Nếu đã điền Cloudinary trong code, video sẽ tự tải lên cloud để mọi thiết bị đều xem được.
-            </p>
           </div>
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
             <span class="text-xs font-semibold text-slate-400">
-              <i class="fa-solid fa-shield-heart text-orange-400 mr-1"></i>
-              Bài viết được bảo vệ — chỉ QTV mới có thể xóa.
+              <i class="fa-solid fa-shield-cat text-pink-400 mr-1"></i>
+              Bài viết được lưu an toàn và chỉ Admin mới có quyền xóa.
             </span>
             <button type="submit" id="submitPostBtn"
               class="px-7 py-3 rounded-2xl bg-gradient-to-r from-orange-400 to-pink-400 hover:opacity-95 text-white font-heading font-extrabold shadow-soft active:scale-95 transition-all flex items-center justify-center gap-2">
@@ -316,20 +398,28 @@
       <!-- Filter & Search Bar -->
       <div class="mt-9 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="flex items-center gap-2 overflow-x-auto pb-1">
-          <button onclick="setFilter('all')" data-filter="all"
-            class="filter-btn shrink-0 px-4 py-2 rounded-2xl text-sm font-bold bg-orange-500 text-white shadow-sm transition">Tất cả</button>
-          <button onclick="setFilter('image')" data-filter="image"
-            class="filter-btn shrink-0 px-4 py-2 rounded-2xl text-sm font-bold bg-white text-slate-600 border border-slate-100 hover:border-orange-200 transition">🖼️ Hình ảnh</button>
-          <button onclick="setFilter('video')" data-filter="video"
-            class="filter-btn shrink-0 px-4 py-2 rounded-2xl text-sm font-bold bg-white text-slate-600 border border-slate-100 hover:border-sky-200 transition">🎬 Video</button>
-          <button onclick="setFilter('story')" data-filter="story"
-            class="filter-btn shrink-0 px-4 py-2 rounded-2xl text-sm font-bold bg-white text-slate-600 border border-slate-100 hover:border-amber-200 transition">💌 Tâm sự</button>
+          <button type="button" onclick="setFilter('all')" data-filter="all"
+            class="filter-btn shrink-0 px-4 py-2 rounded-2xl text-sm font-bold bg-orange-400 text-white shadow-sm transition">
+            Tất cả
+          </button>
+          <button type="button" onclick="setFilter('image')" data-filter="image"
+            class="filter-btn shrink-0 px-4 py-2 rounded-2xl text-sm font-bold bg-white text-slate-600 border border-slate-100 hover:border-pink-200 transition">
+            🖼️ Hình ảnh
+          </button>
+          <button type="button" onclick="setFilter('video')" data-filter="video"
+            class="filter-btn shrink-0 px-4 py-2 rounded-2xl text-sm font-bold bg-white text-slate-600 border border-slate-100 hover:border-sky-200 transition">
+            🎬 Video
+          </button>
+          <button type="button" onclick="setFilter('story')" data-filter="story"
+            class="filter-btn shrink-0 px-4 py-2 rounded-2xl text-sm font-bold bg-white text-slate-600 border border-slate-100 hover:border-amber-200 transition">
+            💌 Tâm sự
+          </button>
         </div>
 
         <div class="relative w-full md:w-72">
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
           <input id="searchInput" type="text" oninput="renderHomePosts()" placeholder="Tìm bài viết, tên fan..."
-            class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-orange-100 focus:border-orange-400 focus:outline-none text-sm font-semibold shadow-sm" />
+            class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-sky-100 focus:border-orange-400 focus:outline-none text-sm font-semibold shadow-sm" />
         </div>
       </div>
 
@@ -337,70 +427,79 @@
       <div id="homeFeedGrid" class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
       <!-- Empty State -->
-      <div id="homeEmptyState" class="hidden mt-10 text-center py-14 bg-white/80 rounded-3xl border border-dashed border-orange-200">
+      <div id="homeEmptyState" class="mt-10 text-center py-14 bg-white/80 rounded-3xl border border-dashed border-sky-200">
         <div class="text-5xl mb-3">🥕</div>
         <h3 class="font-heading font-extrabold text-lg text-slate-700">Chưa có bài viết nào được duyệt</h3>
-        <p class="text-sm text-slate-500 mt-1">Hãy đăng nhập và gửi bài viết đầu tiên cho Trạm Fan Carrot nhé!</p>
+        <p class="text-sm text-slate-500 mt-1">Hãy là người đầu tiên gửi bài chia sẻ thật cho Trạm Fan Carrot🥕 nhé!</p>
       </div>
     </section>
 
-    <!-- ===================== ADMIN / NƠI QTV TAB ===================== -->
+
+    <!-- ===================== ADMIN VIEW (Hidden Entry) ===================== -->
     <section id="adminView" class="hidden fade-in pt-7">
 
-      <!-- PIN Lock Screen (No password hints) -->
-      <div id="adminLockCard" class="max-w-md mx-auto mt-10 bg-white rounded-3xl border border-orange-100 shadow-soft p-7 text-center">
-        <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-orange-400 to-pink-400 text-white flex items-center justify-center text-2xl shadow-soft mb-4">
+      <!-- Admin PIN Lock Screen (NO password hints) -->
+      <div id="adminLockCard" class="max-w-md mx-auto mt-10 bg-white rounded-3xl border border-pink-100 shadow-soft p-7 text-center">
+        <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-orange-400 to-pink-400 text-white flex items-center justify-center text-2xl shadow-pinkSoft mb-4">
           <i class="fa-solid fa-lock"></i>
         </div>
-        <h2 class="font-heading font-black text-2xl text-slate-800">Nơi QTV</h2>
-        <p class="text-sm text-slate-500 font-semibold mt-1">Nhập mã PIN quản trị để mở bảng điều khiển.</p>
+        <h2 class="font-heading font-black text-2xl text-slate-800">Khu Vực Quản Trị</h2>
+        <p class="text-sm text-slate-500 font-semibold mt-1">Nhập mã PIN gồm 6 chữ số để tiếp tục.</p>
 
-        <form id="pinForm" class="mt-5 space-y-3">
-          <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••••"
-            class="w-full text-center text-2xl tracking-[0.5em] font-black py-3 rounded-2xl bg-orange-50 border-2 border-orange-100 focus:border-orange-400 focus:bg-white focus:outline-none" />
-          <p id="pinError" class="hidden text-xs font-bold text-rose-500">Mã PIN không chính xác!</p>
-          <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-pink-400 text-white font-heading font-extrabold shadow-soft hover:opacity-95 transition">
-            Mở khóa Nơi QTV
+        <form id="pinForm" class="mt-6 space-y-3">
+          <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off"
+            class="w-full text-center text-2xl tracking-[0.55em] font-black py-3 rounded-2xl bg-sky-50 border-2 border-sky-100 focus:border-pink-400 focus:bg-white focus:outline-none" />
+          <p id="pinError" class="hidden text-xs font-bold text-rose-500">Mã PIN không chính xác, vui lòng thử lại!</p>
+          <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-orange-400 to-pink-400 text-white font-heading font-extrabold shadow-soft hover:opacity-95 transition">
+            Mở khóa
           </button>
         </form>
+        <button type="button" onclick="switchTab('home')" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-sky-600 transition">
+          <i class="fa-solid fa-arrow-left"></i> Quay lại Trang Chủ
+        </button>
       </div>
 
       <!-- Admin Dashboard -->
       <div id="adminDashboard" class="hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-3xl p-5 sm:p-6 border border-orange-100 shadow-card">
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-3xl p-5 sm:p-6 border border-sky-100 shadow-card">
           <div>
             <h2 class="font-heading font-black text-2xl text-slate-800 flex items-center gap-2">
               <span class="text-orange-500"><i class="fa-solid fa-crown"></i></span>
-              Nơi QTV — Trạm Fan Carrot🥕
+              Bảng Điều Khiển Admin
             </h2>
             <p class="text-sm text-slate-500 font-semibold mt-0.5">
-              Đang đăng nhập: <span id="adminWhoName" class="text-orange-600 font-extrabold"></span>
-              <span id="adminWhoRole" class="ml-1 px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 text-[11px] font-bold"></span>
+              Xin chào, <span id="currentAdminName" class="text-pink-500 font-extrabold">Super Admin</span>
+              <span id="currentAdminRoleBadge" class="ml-1.5 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-700">Super Admin</span>
             </p>
           </div>
-          <div class="flex items-center gap-2">
-            <button onclick="switchTab('home')" class="px-4 py-2 rounded-2xl bg-orange-50 hover:bg-orange-100 text-orange-600 font-bold text-sm transition">
+          <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
+            <button type="button" onclick="switchTab('home')"
+              class="px-4 py-2 rounded-2xl bg-sky-50 hover:bg-sky-100 text-sky-600 font-bold text-sm flex items-center gap-2 transition">
+              <i class="fa-solid fa-house"></i>
               Trang Chủ
             </button>
-            <button onclick="logoutAdmin()" class="px-4 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm flex items-center gap-2 transition">
-              <i class="fa-solid fa-right-from-bracket"></i> Khóa
+            <button type="button" onclick="logoutAdmin()"
+              class="px-4 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm flex items-center gap-2 transition">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              Khóa Admin
             </button>
           </div>
         </div>
 
         <!-- Quick Stats -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div class="bg-white rounded-2xl p-4 border border-orange-100 shadow-sm">
-            <div class="text-xs font-bold text-slate-400 uppercase">Chờ duyệt</div>
+          <div class="bg-white rounded-2xl p-4 border border-sky-100 shadow-sm">
+            <div class="text-xs font-bold text-slate-400 uppercase">Tổng bài viết</div>
+            <div id="statTotal" class="font-heading font-black text-3xl text-sky-600 mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
+            <div class="text-xs font-bold text-amber-600 uppercase">Chờ duyệt</div>
             <div id="statPending" class="font-heading font-black text-3xl text-amber-500 mt-1">0</div>
           </div>
           <div class="bg-white rounded-2xl p-4 border border-emerald-100 shadow-sm">
             <div class="text-xs font-bold text-emerald-600 uppercase">Đã duyệt</div>
             <div id="statApproved" class="font-heading font-black text-3xl text-emerald-500 mt-1">0</div>
-          </div>
-          <div class="bg-white rounded-2xl p-4 border border-sky-100 shadow-sm">
-            <div class="text-xs font-bold text-sky-600 uppercase">Thành viên</div>
-            <div id="statMembers" class="font-heading font-black text-3xl text-sky-600 mt-1">0</div>
           </div>
           <div class="bg-white rounded-2xl p-4 border border-pink-100 shadow-sm">
             <div class="text-xs font-bold text-pink-500 uppercase">Tổng lượt tim</div>
@@ -409,174 +508,187 @@
         </div>
 
         <!-- Admin Sub-Tabs -->
-        <div class="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-slate-100 overflow-x-auto shadow-sm">
-          <button id="adminSubPending" onclick="setAdminSubTab('pending')"
-            class="shrink-0 px-4 py-2 rounded-xl text-sm font-bold bg-amber-400 text-white transition flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2 bg-white p-1.5 rounded-2xl border border-slate-100 w-fit shadow-sm">
+          <button type="button" id="adminSubPending" onclick="setAdminSubTab('pending')"
+            class="px-4 py-2 rounded-xl text-sm font-bold bg-amber-400 text-white transition flex items-center gap-2">
             <span>Chờ duyệt</span>
             <span id="adminPendingCountPill" class="px-2 py-0.5 rounded-full bg-white/30 text-xs">0</span>
           </button>
-          <button id="adminSubApproved" onclick="setAdminSubTab('approved')"
-            class="shrink-0 px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-50 transition">
+          <button type="button" id="adminSubApproved" onclick="setAdminSubTab('approved')"
+            class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-50 transition">
             Đã duyệt
           </button>
-          <button id="adminSubMembers" onclick="setAdminSubTab('members')"
-            class="shrink-0 px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-50 transition">
-            Các Thành viên
-          </button>
-          <button id="adminSubAdmins" onclick="setAdminSubTab('admins')"
-            class="shrink-0 px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-50 transition">
-            Quản trị viên
-          </button>
-          <button id="adminSubSettings" onclick="setAdminSubTab('settings')"
-            class="shrink-0 px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-50 transition">
+          <button type="button" id="adminSubSettings" onclick="setAdminSubTab('settings')"
+            class="hidden px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-50 transition">
             Cài đặt Link
+          </button>
+          <button type="button" id="adminSubAdmins" onclick="setAdminSubTab('admins')"
+            class="hidden px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-50 transition items-center gap-1.5">
+            <i class="fa-solid fa-users-gear text-xs"></i>
+            <span>Quản trị viên</span>
+          </button>
+          <button type="button" id="adminSubMembers" onclick="setAdminSubTab('members')"
+            class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-50 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-id-card text-xs"></i>
+            <span>Các Thành viên</span>
+            <span id="adminMembersCountPill" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs">0</span>
           </button>
         </div>
 
-        <!-- Admin Posts List -->
+        <!-- Admin Posts List Panel -->
         <div id="adminListContainer" class="space-y-4"></div>
 
-        <!-- Admin Members Panel (NO PASSWORDS SHOWN) -->
-        <div id="adminMembersPanel" class="hidden bg-white rounded-3xl p-5 sm:p-6 border border-sky-100 shadow-card">
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <h3 class="font-heading font-black text-xl text-slate-800 flex items-center gap-2">
-              <i class="fa-solid fa-users text-sky-500"></i>
-              Các Thành viên đã đăng ký
-            </h3>
-            <span class="text-xs font-bold text-slate-400">Không hiển thị mật khẩu</span>
+        <!-- Admin Members Panel (No passwords exposed) -->
+        <div id="adminMembersPanel" class="hidden bg-white rounded-3xl p-6 border border-sky-100 shadow-card">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-heading font-black text-xl text-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-users text-orange-500"></i>
+                Các Thành viên đã đăng ký
+              </h3>
+              <p class="text-xs text-slate-500 font-semibold mt-0.5">Đồng bộ từ hệ thống — chỉ hiển thị Ảnh đại diện, Họ và tên, Số điện thoại, Tiểu sử, ngày tham gia và số bài đã đăng.</p>
+            </div>
+            <span id="membersSyncBadge" class="self-start sm:self-center text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+              Đã đồng bộ
+            </span>
           </div>
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-sm">
+            <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="border-b border-slate-100 text-xs uppercase text-slate-400 font-extrabold">
-                  <th class="py-3 px-2">Thành viên</th>
-                  <th class="py-3 px-2">Số điện thoại</th>
-                  <th class="py-3 px-2">Tiểu sử</th>
-                  <th class="py-3 px-2">Ngày tham gia</th>
+                <tr class="border-b border-slate-100 text-xs font-extrabold text-slate-400 uppercase">
+                  <th class="py-3 px-3">Thành viên</th>
+                  <th class="py-3 px-3">Số điện thoại</th>
+                  <th class="py-3 px-3">Tiểu sử</th>
+                  <th class="py-3 px-3">Ngày đăng ký</th>
+                  <th class="py-3 px-3 text-center">Bài đã đăng</th>
                 </tr>
               </thead>
-              <tbody id="adminMembersTableBody"></tbody>
+              <tbody id="adminMembersTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- Admin Sub-Admins Management Panel (Super Admin only) -->
-        <div id="adminAdminsPanel" class="hidden space-y-5">
-          <div id="addAdminCard" class="bg-white rounded-3xl p-6 border border-orange-100 shadow-card max-w-2xl">
-            <h3 class="font-heading font-black text-xl text-slate-800 mb-4 flex items-center gap-2">
-              <i class="fa-solid fa-user-shield text-orange-500"></i>
-              Thêm Quản trị viên phụ
-            </h3>
-            <form id="addAdminForm" class="space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold text-slate-600 mb-1">Tên hiển thị</label>
-                  <input id="newAdminName" type="text" required placeholder="VD: QTV Bé Cam"
-                    class="w-full px-4 py-2.5 rounded-xl bg-orange-50/50 border border-orange-100 focus:border-orange-400 focus:outline-none text-sm font-semibold" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-600 mb-1">Mã PIN (6 chữ số)</label>
-                  <input id="newAdminPin" type="text" inputmode="numeric" pattern="\d{6}" maxlength="6" required placeholder="VD: 112233"
-                    class="w-full px-4 py-2.5 rounded-xl bg-orange-50/50 border border-orange-100 focus:border-orange-400 focus:outline-none text-sm font-semibold tracking-widest" />
-                </div>
-              </div>
-              <div class="flex flex-wrap gap-4 text-sm font-bold text-slate-700">
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input id="permApprove" type="checkbox" checked class="w-4 h-4 accent-orange-500" />
-                  Duyệt / Ẩn bài
-                </label>
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input id="permDelete" type="checkbox" class="w-4 h-4 accent-rose-500" />
-                  Xóa bài
-                </label>
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input id="permSettings" type="checkbox" class="w-4 h-4 accent-sky-500" />
-                  Sửa Link
-                </label>
-              </div>
-              <button type="submit" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-pink-400 text-white font-heading font-extrabold shadow-soft hover:opacity-95 transition">
-                Thêm Quản trị viên
-              </button>
-            </form>
-          </div>
-
-          <div class="bg-white rounded-3xl p-6 border border-slate-100 shadow-card">
-            <h4 class="font-heading font-extrabold text-lg text-slate-800 mb-3">Danh sách Quản trị viên phụ</h4>
-            <div id="subAdminsList" class="space-y-3"></div>
-          </div>
-        </div>
-
         <!-- Admin Settings Panel -->
-        <div id="adminSettingsPanel" class="hidden bg-white rounded-3xl p-6 border border-orange-100 shadow-card max-w-2xl">
+        <div id="adminSettingsPanel" class="hidden bg-white rounded-3xl p-6 border border-sky-100 shadow-card max-w-2xl">
           <h3 class="font-heading font-black text-xl text-slate-800 mb-4 flex items-center gap-2">
-            <i class="fa-solid fa-sliders text-orange-500"></i>
+            <i class="fa-solid fa-sliders text-sky-500"></i>
             Cập nhật Liên Kết Cộng Đồng & Donate
           </h3>
           <form id="settingsForm" class="space-y-4">
             <div>
-              <label class="block text-sm font-bold text-slate-700 mb-1">Link Group TikTok</label>
-              <input id="setTiktok" type="url" placeholder="https://tiktok.com/..."
-                class="w-full px-4 py-2.5 rounded-2xl bg-orange-50/40 border border-orange-100 focus:border-orange-400 focus:bg-white focus:outline-none text-sm font-semibold" />
+              <label for="setTiktok" class="block text-sm font-bold text-slate-700 mb-1">Link Group TikTok</label>
+              <input id="setTiktok" type="url" placeholder="https://www.tiktok.com/..."
+                class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/50 border border-sky-100 focus:border-sky-400 focus:bg-white focus:outline-none text-sm font-semibold" />
             </div>
             <div>
-              <label class="block text-sm font-bold text-slate-700 mb-1">Link Group Facebook</label>
+              <label for="setFb" class="block text-sm font-bold text-slate-700 mb-1">Link Group Facebook</label>
               <input id="setFb" type="url" placeholder="https://facebook.com/groups/..."
-                class="w-full px-4 py-2.5 rounded-2xl bg-orange-50/40 border border-orange-100 focus:border-orange-400 focus:bg-white focus:outline-none text-sm font-semibold" />
+                class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/50 border border-sky-100 focus:border-sky-400 focus:bg-white focus:outline-none text-sm font-semibold" />
             </div>
             <div>
-              <label class="block text-sm font-bold text-slate-700 mb-1">Link Donate</label>
+              <label for="setDonate" class="block text-sm font-bold text-slate-700 mb-1">Link Donate</label>
               <input id="setDonate" type="url" placeholder="https://..."
-                class="w-full px-4 py-2.5 rounded-2xl bg-orange-50/40 border border-orange-100 focus:border-orange-400 focus:bg-white focus:outline-none text-sm font-semibold" />
+                class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/50 border border-sky-100 focus:border-sky-400 focus:bg-white focus:outline-none text-sm font-semibold" />
             </div>
             <div>
-              <label class="block text-sm font-bold text-slate-700 mb-1">Ghi chú Donate</label>
-              <input id="setDonateNote" type="text" placeholder="VD: MoMo / Ngân hàng: ..."
-                class="w-full px-4 py-2.5 rounded-2xl bg-orange-50/40 border border-orange-100 focus:border-orange-400 focus:bg-white focus:outline-none text-sm font-semibold" />
+              <label for="setDonateNote" class="block text-sm font-bold text-slate-700 mb-1">Ghi chú Donate hiển thị trong Modal</label>
+              <input id="setDonateNote" type="text" placeholder="VD: MoMo: 0987 654 321 - Trạm Fan Carrot"
+                class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/50 border border-sky-100 focus:border-sky-400 focus:bg-white focus:outline-none text-sm font-semibold" />
             </div>
-            <button type="submit" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-pink-400 text-white font-heading font-extrabold shadow-soft hover:opacity-95 transition">
+            <button type="submit" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-orange-400 to-pink-400 text-white font-heading font-extrabold shadow-soft hover:opacity-95 transition">
               Lưu cài đặt
             </button>
           </form>
+        </div>
+
+        <!-- Admin Sub-Admins Management Panel (Super Admin only) -->
+        <div id="adminManagePanel" class="hidden bg-white rounded-3xl p-6 border border-pink-100 shadow-card space-y-6">
+          <div>
+            <h3 class="font-heading font-black text-xl text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-users-gear text-pink-500"></i>
+              Quản lý Quản trị viên phụ
+            </h3>
+            <p class="text-xs text-slate-500 font-semibold mt-0.5">Chỉ Super Admin mới có thể thêm, phân quyền hoặc xóa quản trị viên phụ.</p>
+          </div>
+
+          <form id="addAdminForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-pink-50/50 border border-pink-100">
+            <input id="newAdminName" type="text" required placeholder="Tên quản trị viên"
+              class="px-4 py-2.5 rounded-xl bg-white border border-pink-100 text-sm font-semibold focus:outline-none focus:border-pink-400" />
+            <input id="newAdminPin" type="password" inputmode="numeric" maxlength="6" pattern="\d{6}" required placeholder="Mã PIN 6 số"
+              class="px-4 py-2.5 rounded-xl bg-white border border-pink-100 text-sm font-semibold focus:outline-none focus:border-pink-400" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-extrabold text-sm transition">
+              + Thêm QTV
+            </button>
+            <div class="sm:col-span-3 flex flex-wrap gap-4 pt-1 text-xs font-bold text-slate-700">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input id="permApprove" type="checkbox" checked class="rounded text-pink-500" />
+                <span>Duyệt / Ẩn bài</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input id="permDelete" type="checkbox" class="rounded text-pink-500" />
+                <span>Xóa bài viết</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input id="permEditSettings" type="checkbox" class="rounded text-pink-500" />
+                <span>Sửa Link</span>
+              </label>
+            </div>
+          </form>
+
+          <div id="adminUsersList" class="space-y-3"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer (Triple-tap © Trạm Fan Carrot to open hidden Nơi QTV) -->
-  <footer class="relative z-10 text-center py-8 px-4 border-t border-orange-100/70 bg-white/70 select-none">
-    <div id="secretAdminTrigger" class="inline-block cursor-default font-heading font-black text-orange-600">
-      © Trạm Fan Carrot🥕
+  <!-- Footer (triple-tap or Ctrl+Shift+A opens Admin) -->
+  <footer class="relative z-10 text-center py-8 px-4 border-t border-pink-100/70 bg-white/60">
+    <div id="footerSecretTrigger" class="font-heading font-black text-sky-700 cursor-pointer select-none inline-flex items-center gap-1.5">
+      <span>Trạm Fan Carrot</span>
+      <span class="opacity-60">🥕</span>
     </div>
-    <p class="text-xs font-semibold text-slate-500 mt-1">Góc nhỏ yêu thương của cộng đồng fan Carrot ✨</p>
-    <div id="dbStatusBadge" class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500">
-      ● DB: Đang khởi tạo...
-    </div>
+    <p class="text-xs font-semibold text-slate-500 mt-1">© Trạm Fan Carrot — Góc nhỏ đáng yêu của cộng đồng fan ✨</p>
   </footer>
 
-  <!-- ===================== MEMBER AUTH MODAL ===================== -->
-  <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm">
-    <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl border-4 border-orange-100 relative fade-in">
-      <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 hover:text-rose-500 flex items-center justify-center transition">
+  <!-- ===================== AUTH MODAL (LOGIN / REGISTER) ===================== -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl border-4 border-sky-100 relative fade-in">
+      <button type="button" onclick="closeAuthModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 hover:text-rose-500 flex items-center justify-center transition">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
-      <div class="flex items-center gap-2 bg-orange-50 p-1 rounded-2xl mb-5">
-        <button id="authTabLogin" onclick="switchAuthMode('login')" class="flex-1 py-2 rounded-xl text-sm font-bold bg-white text-orange-600 shadow-sm transition">Đăng nhập</button>
-        <button id="authTabRegister" onclick="switchAuthMode('register')" class="flex-1 py-2 rounded-xl text-sm font-bold text-slate-500 transition">Đăng ký</button>
+      <div class="text-center mb-5">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-orange-400 to-pink-400 text-white flex items-center justify-center text-2xl shadow-pinkSoft mb-2.5">
+          <i class="fa-solid fa-carrot"></i>
+        </div>
+        <h3 class="font-heading font-black text-2xl text-slate-800">Thành viên Trạm Fan Carrot🥕</h3>
+        <p class="text-xs text-slate-500 font-semibold mt-1">Đăng nhập hoặc đăng ký để lưu tài khoản và đăng bài thật.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl mb-4">
+        <button type="button" id="authTabLogin" onclick="switchAuthMode('login')"
+          class="py-2 rounded-xl text-xs font-extrabold bg-white text-orange-500 shadow-sm transition">
+          Đăng nhập
+        </button>
+        <button type="button" id="authTabRegister" onclick="switchAuthMode('register')"
+          class="py-2 rounded-xl text-xs font-extrabold text-slate-500 hover:text-slate-700 transition">
+          Đăng ký mới
+        </button>
       </div>
 
       <!-- Login Form -->
       <form id="memberLoginForm" class="space-y-3.5">
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Số điện thoại</label>
-          <input id="loginPhone" type="tel" required placeholder="Nhập SĐT đã đăng ký"
-            class="w-full px-4 py-2.5 rounded-xl bg-orange-50/50 border border-orange-100 focus:border-orange-400 focus:bg-white focus:outline-none text-sm font-semibold" />
+          <label for="loginPhone" class="block text-xs font-bold text-slate-700 mb-1">Số điện thoại</label>
+          <input id="loginPhone" type="tel" required placeholder="VD: 0912345678"
+            class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/60 border border-sky-100 focus:border-orange-400 focus:bg-white focus:outline-none text-sm font-semibold" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Mật khẩu</label>
+          <label for="loginPassword" class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu</label>
           <input id="loginPassword" type="password" required placeholder="Nhập mật khẩu"
-            class="w-full px-4 py-2.5 rounded-xl bg-orange-50/50 border border-orange-100 focus:border-orange-400 focus:bg-white focus:outline-none text-sm font-semibold" />
+            class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/60 border border-sky-100 focus:border-orange-400 focus:bg-white focus:outline-none text-sm font-semibold" />
         </div>
+        <p id="authLoginError" class="hidden text-xs font-bold text-rose-500"></p>
         <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-orange-400 to-pink-400 text-white font-heading font-extrabold shadow-soft hover:opacity-95 transition">
           Đăng nhập
         </button>
@@ -585,95 +697,132 @@
       <!-- Register Form -->
       <form id="memberRegisterForm" class="hidden space-y-3.5">
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Họ và tên / Nickname <span class="text-rose-500">*</span></label>
-          <input id="regName" type="text" required placeholder="VD: Nguyễn Văn A"
-            class="w-full px-4 py-2.5 rounded-xl bg-orange-50/50 border border-orange-100 focus:border-orange-400 focus:bg-white focus:outline-none text-sm font-semibold" />
+          <label for="registerFullName" class="block text-xs font-bold text-slate-700 mb-1">Họ và tên <span class="text-rose-500">*</span></label>
+          <input id="registerFullName" type="text" required placeholder="VD: Nguyễn Minh Anh"
+            class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/60 border border-sky-100 focus:border-orange-400 focus:bg-white focus:outline-none text-sm font-semibold" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Số điện thoại <span class="text-rose-500">*</span></label>
-          <input id="regPhone" type="tel" required placeholder="VD: 0987654321"
-            class="w-full px-4 py-2.5 rounded-xl bg-orange-50/50 border border-orange-100 focus:border-orange-400 focus:bg-white focus:outline-none text-sm font-semibold" />
+          <label for="registerPhone" class="block text-xs font-bold text-slate-700 mb-1">Số điện thoại <span class="text-rose-500">*</span></label>
+          <input id="registerPhone" type="tel" required placeholder="VD: 0912345678"
+            class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/60 border border-sky-100 focus:border-orange-400 focus:bg-white focus:outline-none text-sm font-semibold" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Mật khẩu <span class="text-rose-500">*</span></label>
-          <input id="regPassword" type="password" minlength="4" required placeholder="Tối thiểu 4 ký tự"
-            class="w-full px-4 py-2.5 rounded-xl bg-orange-50/50 border border-orange-100 focus:border-orange-400 focus:bg-white focus:outline-none text-sm font-semibold" />
+          <label for="registerPassword" class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu (tối thiểu 6 ký tự) <span class="text-rose-500">*</span></label>
+          <input id="registerPassword" type="password" minlength="6" required placeholder="Tạo mật khẩu"
+            class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/60 border border-sky-100 focus:border-orange-400 focus:bg-white focus:outline-none text-sm font-semibold" />
         </div>
-        <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-orange-400 to-pink-400 text-white font-heading font-extrabold shadow-soft hover:opacity-95 transition">
-          Tạo tài khoản
+        <p id="authRegisterError" class="hidden text-xs font-bold text-rose-500"></p>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-orange-400 text-white font-heading font-extrabold shadow-soft hover:opacity-95 transition">
+          Đăng ký tài khoản
         </button>
       </form>
     </div>
   </div>
 
-  <!-- ===================== PROFILE MODAL ===================== -->
-  <div id="profileModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm">
-    <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl border-4 border-orange-100 relative fade-in">
-      <button onclick="closeProfileModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 hover:text-rose-500 flex items-center justify-center transition">
+  <!-- ===================== MEMBER PROFILE MODAL ===================== -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-lg rounded-3xl p-6 shadow-2xl border-4 border-pink-100 relative fade-in max-h-[90vh] overflow-y-auto">
+      <button type="button" onclick="closeProfileModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 hover:text-rose-500 flex items-center justify-center transition">
         <i class="fa-solid fa-xmark"></i>
       </button>
-      <h3 class="font-heading font-black text-xl text-slate-800 mb-4 text-center">Hồ sơ của tôi 🥕</h3>
+
+      <div class="text-center mb-5">
+        <div id="profilePreviewWrap" class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-orange-400 to-pink-300 text-white font-black text-2xl flex items-center justify-center overflow-hidden border-4 border-white shadow-md mb-2.5">
+          <img id="profileAvatarPreviewImg" src="" alt="Ảnh đại diện" class="hidden w-full h-full object-cover" />
+          <span id="profileAvatarFallback">C</span>
+        </div>
+        <h3 class="font-heading font-black text-xl text-slate-800">Hồ sơ của tôi</h3>
+        <p id="profileMemberMeta" class="text-xs text-slate-500 font-semibold mt-0.5"></p>
+      </div>
+
       <form id="profileForm" class="space-y-4">
-        <div class="flex flex-col items-center gap-2">
-          <img id="profileAvatarPreview" src="" alt="Avatar" class="hidden w-20 h-20 rounded-full object-cover border-4 border-orange-200 shadow-sm" />
-          <div id="profileAvatarFallback" class="w-20 h-20 rounded-full bg-gradient-to-br from-orange-400 to-pink-400 text-white font-black text-2xl flex items-center justify-center">U</div>
-          <label class="px-3.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-600 text-xs font-bold cursor-pointer transition">
-            <i class="fa-solid fa-camera mr-1"></i> Tải ảnh đại diện
-            <input id="profileAvatarInput" type="file" accept="image/*" class="hidden" />
-          </label>
+        <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-100 space-y-3">
+          <div>
+            <label for="profileAvatarUrl" class="block text-xs font-bold text-slate-700 mb-1">Dán link ảnh đại diện</label>
+            <input id="profileAvatarUrl" type="url" placeholder="https://..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sky-100 focus:border-pink-400 focus:outline-none text-sm font-medium" />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex-1 flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white border-2 border-dashed border-pink-200 hover:border-pink-400 text-pink-500 font-bold text-xs sm:text-sm cursor-pointer transition">
+              <i class="fa-solid fa-camera"></i>
+              <span id="profileAvatarFileName">Tải ảnh đại diện từ máy (&lt; 1.5MB)</span>
+              <input id="profileAvatarFileInput" type="file" accept="image/*" class="hidden" />
+            </label>
+            <button type="button" onclick="clearProfileAvatar()" class="px-3 py-2.5 rounded-xl bg-white hover:bg-rose-50 text-rose-500 border border-rose-200 text-xs font-bold transition">
+              Xóa ảnh
+            </button>
+          </div>
         </div>
+
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Hoặc dán link ảnh đại diện</label>
-          <input id="profileAvatarUrl" type="url" placeholder="https://..."
-            class="w-full px-3.5 py-2 rounded-xl bg-orange-50/40 border border-orange-100 focus:border-orange-400 focus:outline-none text-sm font-semibold" />
+          <label for="profileBioInput" class="block text-xs font-bold text-slate-700 mb-1">Tiểu sử (Bio)</label>
+          <textarea id="profileBioInput" rows="3" maxlength="220" placeholder="Viết vài dòng giới thiệu đáng yêu về bạn (hiển thị kèm profile ở bài đăng)..."
+            class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/60 border border-sky-100 focus:border-orange-400 focus:bg-white focus:outline-none text-sm font-semibold resize-none"></textarea>
+          <div class="text-[11px] text-slate-400 font-semibold text-right mt-1"><span id="profileBioCount">0</span>/220</div>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Tiểu sử (hiển thị trên bài đăng)</label>
-          <textarea id="profileBioInput" rows="2" maxlength="120" placeholder="VD: Fan cứng của Carrot 🥕✨"
-            class="w-full px-3.5 py-2 rounded-xl bg-orange-50/40 border border-orange-100 focus:border-orange-400 focus:outline-none text-sm font-semibold resize-none"></textarea>
-        </div>
-        <div class="flex gap-2">
-          <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-orange-400 to-pink-400 text-white font-heading font-extrabold shadow-soft">
-            Lưu hồ sơ
-          </button>
-          <button type="button" onclick="logoutMember()" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 font-bold text-sm">
-            Đăng xuất
-          </button>
-        </div>
+
+        <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-orange-400 to-pink-400 text-white font-heading font-extrabold shadow-soft hover:opacity-95 transition">
+          Lưu hồ sơ
+        </button>
       </form>
     </div>
   </div>
 
   <!-- ===================== DONATE MODAL ===================== -->
   <div id="donateModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm">
-    <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl border-4 border-orange-100 relative fade-in">
-      <button onclick="closeDonateModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 hover:text-rose-500 flex items-center justify-center transition">
+    <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl border-4 border-pink-100 relative fade-in">
+      <button type="button" onclick="closeDonateModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 hover:text-rose-500 flex items-center justify-center transition">
         <i class="fa-solid fa-xmark"></i>
       </button>
       <div class="text-center">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-400 to-pink-400 text-white text-2xl shadow-soft mb-3">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-400 to-pink-300 text-white text-2xl shadow-pinkSoft mb-3">
           <i class="fa-solid fa-mug-hot"></i>
         </div>
-        <h3 class="font-heading font-black text-2xl text-slate-800">Ủng hộ Trạm Fan Carrot🥕</h3>
-        <p class="text-sm text-slate-500 font-semibold mt-1">Cảm ơn bạn đã luôn đồng hành cùng trạm nha 💖</p>
+        <h3 class="font-heading font-black text-2xl text-slate-800">Mời Trạm Fan Carrot🥕 Ly Trà Sữa!</h3>
+        <p class="text-sm text-slate-500 font-semibold mt-1">Cảm ơn bạn đã luôn đồng hành và ủng hộ trạm nha 💖</p>
       </div>
-      <div class="mt-5 p-4 rounded-2xl bg-orange-50 border border-orange-100 text-center">
-        <div id="donateModalNote" class="text-sm font-extrabold text-slate-700">Chưa cập nhật thông tin Donate</div>
-        <button onclick="copyDonateNote()" class="mt-3 px-4 py-1.5 rounded-xl bg-white hover:bg-orange-100 text-orange-600 font-bold text-xs border border-orange-200 transition">
+
+      <div class="mt-5 p-4 rounded-2xl bg-gradient-to-br from-pink-50 to-amber-50 border border-pink-100 text-center">
+        <div class="w-40 h-40 mx-auto rounded-2xl bg-white p-2 shadow-sm flex items-center justify-center border border-pink-100">
+          <svg viewBox="0 0 100 100" class="w-full h-full text-slate-700" fill="currentColor">
+            <rect x="6" y="6" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="5"/>
+            <rect x="14" y="14" width="10" height="10" rx="2"/>
+            <rect x="68" y="6" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="5"/>
+            <rect x="76" y="14" width="10" height="10" rx="2"/>
+            <rect x="6" y="68" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="5"/>
+            <rect x="14" y="76" width="10" height="10" rx="2"/>
+            <rect x="42" y="10" width="8" height="8" rx="2"/>
+            <rect x="42" y="24" width="8" height="8" rx="2"/>
+            <rect x="10" y="42" width="10" height="8" rx="2"/>
+            <rect x="26" y="42" width="8" height="14" rx="2"/>
+            <rect x="42" y="42" width="16" height="16" rx="4" fill="#FF8C42"/>
+            <rect x="66" y="42" width="8" height="8" rx="2"/>
+            <rect x="80" y="42" width="12" height="8" rx="2"/>
+            <rect x="68" y="60" width="10" height="10" rx="2"/>
+            <rect x="82" y="76" width="10" height="16" rx="2"/>
+            <rect x="44" y="72" width="14" height="8" rx="2"/>
+          </svg>
+        </div>
+        <div id="donateModalNote" class="mt-3 text-sm font-extrabold text-slate-700">
+          MoMo / Ngân hàng: 0987 654 321 (TRẠM FAN CARROT)
+        </div>
+        <button type="button" onclick="copyDonateNote()" class="mt-2 px-4 py-1.5 rounded-xl bg-white hover:bg-pink-100 text-pink-600 font-bold text-xs border border-pink-200 transition">
           <i class="fa-regular fa-copy mr-1"></i> Sao chép thông tin
         </button>
       </div>
+
       <a id="donateModalLink" href="https://playerduo.net" target="_blank" rel="noopener noreferrer"
-        class="mt-4 w-full py-3 rounded-2xl bg-gradient-to-r from-orange-400 to-pink-400 text-white font-heading font-extrabold flex items-center justify-center gap-2 shadow-soft hover:opacity-95 transition">
-        <i class="fa-solid fa-heart"></i> Mở trang Donate
+        class="mt-4 w-full py-3 rounded-2xl bg-gradient-to-r from-orange-400 to-pink-400 text-white font-heading font-extrabold flex items-center justify-center gap-2 shadow-pinkSoft hover:opacity-95 transition">
+        <i class="fa-solid fa-heart"></i>
+        <span>Mở trang Donate</span>
       </a>
     </div>
   </div>
 
   <!-- ===================== POST DETAIL MODAL ===================== -->
   <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-    <div class="bg-white w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl p-5 sm:p-6 shadow-2xl border-4 border-orange-100 relative fade-in">
-      <button onclick="closeDetailModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 hover:text-rose-500 flex items-center justify-center transition z-10">
+    <div class="bg-white w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl p-5 sm:p-6 shadow-2xl border-4 border-sky-100 relative fade-in">
+      <button type="button" onclick="closeDetailModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 hover:text-rose-500 flex items-center justify-center transition z-10">
         <i class="fa-solid fa-xmark"></i>
       </button>
       <div id="detailModalBody"></div>
@@ -683,251 +832,403 @@
   <!-- Toast Container -->
   <div id="toastBox" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
-  <!-- Firebase + App Logic -->
+  <!-- Clean Single App Script (Firebase + Firestore + Analytics + localStorage + IndexedDB) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAnalytics, isSupported as isAnalyticsSupported } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // =========================================================================
-    // [CẤU HÌNH ĐỒNG BỘ ĐA THIẾT BỊ]
-    // 1. Dán firebaseConfig thật từ Firebase Console vào đây để mọi máy đồng bộ
-    // =========================================================================
+    // -------------------- FIREBASE CONFIG --------------------
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyBA2VirRhJ22fwIi3qLHuvi1YqbXrOk-Kw",
       authDomain: "fantramcarrot.firebaseapp.com",
       projectId: "fantramcarrot",
       storageBucket: "fantramcarrot.firebasestorage.app",
       messagingSenderId: "816494486957",
-      appId: "1:816494486957:web:c559a1eee7693a0d362d24"
+      appId: "1:816494486957:web:c559a1eee7693a0d362d24",
+      measurementId: "G-XFY1YM4J05"
     };
 
-    // 2. (Tùy chọn) Cloudinary Unsigned Upload để máy khác xem được video tải lên
-    const CLOUDINARY_CLOUD_NAME = "";
-    const CLOUDINARY_UPLOAD_PRESET = "";
-
-    const APP_ID = "tram-fan-carrot";
-    const SUPER_ADMIN_PIN = "250900";
+    // -------------------- CONSTANTS --------------------
+    const SUPER_ADMIN_PIN = '250900';
+    const STORAGE_POSTS_KEY = 'tram_fan_carrot_posts_v2';
+    const STORAGE_SETTINGS_KEY = 'tram_fan_carrot_settings_v2';
+    const STORAGE_ADMINS_KEY = 'tram_fan_carrot_admins_v2';
+    const STORAGE_MEMBERS_KEY = 'tram_fan_carrot_members_v1';
+    const STORAGE_SESSION_KEY = 'tram_fan_carrot_member_session_v1';
     const DEFAULT_SETTINGS = {
-      tiktok: "https://tiktok.com",
-      fb: "https://facebook.com",
-      donate: "https://playerduo.net",
-      donateNote: "Liên hệ QTV để cập nhật thông tin Donate"
+      tiktok: 'https://tiktok.com',
+      fb: 'https://facebook.com',
+      donate: 'https://playerduo.net',
+      donateNote: 'MoMo / Ngân hàng: 0987 654 321 (TRẠM FAN CARROT)'
     };
 
-    // -------------------- STORAGE KEYS (Fallback) --------------------
-    const LS_POSTS = "carrot_posts_v1";
-    const LS_USERS = "carrot_users_v1";
-    const LS_ADMINS = "carrot_admins_v1";
-    const LS_SETTINGS = "carrot_settings_v1";
-    const LS_SESSION_USER = "carrot_session_user_v1";
+    // -------------------- STORAGE HELPERS --------------------
+    function loadFromStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
 
-    // -------------------- STATE --------------------
-    let posts = [];
-    let users = [];
-    let subAdmins = [];
-    let settings = { ...DEFAULT_SETTINGS };
-    let currentMember = null;
+    function saveToStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {
+        console.warn('localStorage save failed:', err.message);
+      }
+    }
+
+    // -------------------- STATE (Real posts only, empty by default) --------------------
+    let posts = loadFromStorage(STORAGE_POSTS_KEY, []);
+    let settings = { ...DEFAULT_SETTINGS, ...loadFromStorage(STORAGE_SETTINGS_KEY, {}) };
+    let subAdmins = loadFromStorage(STORAGE_ADMINS_KEY, []);
+    let members = loadFromStorage(STORAGE_MEMBERS_KEY, []);
+    let currentMember = loadFromStorage(STORAGE_SESSION_KEY, null);
     let currentFilter = 'all';
     let currentAdminSub = 'pending';
-    let adminSession = null; // { role: 'super' | 'sub', name, perms: { approve, delete, settings } }
-    let uploadedImageDataUrl = "";
+    let currentAdminSession = null;
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+    let uploadedImageDataUrl = '';
     let uploadedVideoFile = null;
-    let uploadedVideoPreviewUrl = "";
-    let uploadedAvatarDataUrl = "";
-    const videoBlobUrlCache = new Map();
-
+    let uploadedVideoPreviewUrl = '';
+    let uploadedVideoMeta = null;
+    let profileAvatarDataUrl = '';
+    const videoUrlCache = new Map();
+    const failedVideoIds = new Set();
     let db = null;
+    let analytics = null;
     let useFirestore = false;
+    let currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'fantramcarrot';
 
-    function hasRealFirebaseConfig(cfg) {
-      return Boolean(cfg && cfg.apiKey && cfg.projectId && cfg.appId);
+    function normalizePhone(phone) {
+      return String(phone || '').replace(/\D+/g, '').trim();
     }
 
-    // -------------------- INDEXEDDB FOR LOCAL VIDEO --------------------
+    function getMemberProfileByPost(post) {
+      const phoneKey = normalizePhone(post?.authorPhone);
+      const matched = members.find((m) =>
+        (post?.memberId && m.id === post.memberId) ||
+        (phoneKey && normalizePhone(m.phone) === phoneKey)
+      );
+      return {
+        fullName: matched?.fullName || post?.author || 'Thành viên',
+        avatar: matched?.avatar || post?.authorAvatar || '',
+        bio: matched?.bio || post?.authorBio || ''
+      };
+    }
+
+    function renderAuthorAvatar(name, avatarUrl, sizeClass = 'w-8 h-8 text-xs') {
+      const initial = escapeHtml((name || 'C')[0].toUpperCase());
+      if (avatarUrl) {
+        return `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(name || 'Avatar')}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="${sizeClass} rounded-full object-cover border border-pink-200 shrink-0" />
+          <div class="${sizeClass} rounded-full bg-gradient-to-br from-orange-300 to-pink-300 text-white font-black items-center justify-center shrink-0 hidden">${initial}</div>`;
+      }
+      return `<div class="${sizeClass} rounded-full bg-gradient-to-br from-orange-300 to-pink-300 text-white font-black flex items-center justify-center shrink-0">${initial}</div>`;
+    }
+
+    // -------------------- INDEXEDDB VIDEO STORAGE --------------------
+    const MEDIA_DB_NAME = 'CarrotFanHubMediaDB';
+    const MEDIA_STORE_NAME = 'videos';
+    let mediaDbPromise = null;
+
     function openMediaDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open("CarrotFanHubMediaDB", 1);
-        req.onupgradeneeded = (e) => {
-          const idb = e.target.result;
-          if (!idb.objectStoreNames.contains("videos")) idb.createObjectStore("videos");
+      if (mediaDbPromise) return mediaDbPromise;
+      mediaDbPromise = new Promise((resolve, reject) => {
+        const request = indexedDB.open(MEDIA_DB_NAME, 1);
+        request.onupgradeneeded = (event) => {
+          const idb = event.target.result;
+          if (!idb.objectStoreNames.contains(MEDIA_STORE_NAME)) {
+            idb.createObjectStore(MEDIA_STORE_NAME, { keyPath: 'id' });
+          }
         };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error('Không mở được IndexedDB'));
       });
+      return mediaDbPromise;
     }
-    async function saveVideoToIDB(mediaId, file) {
+
+    async function saveVideoToIndexedDB(mediaId, file) {
       const idb = await openMediaDB();
       return new Promise((resolve, reject) => {
-        const tx = idb.transaction("videos", "readwrite");
-        tx.objectStore("videos").put(file, mediaId);
-        tx.oncomplete = () => resolve(true);
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-    async function getVideoFromIDB(mediaId) {
-      try {
-        const idb = await openMediaDB();
-        return await new Promise((resolve) => {
-          const tx = idb.transaction("videos", "readonly");
-          const req = tx.objectStore("videos").get(mediaId);
-          req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => resolve(null);
+        const tx = idb.transaction(MEDIA_STORE_NAME, 'readwrite');
+        const store = tx.objectStore(MEDIA_STORE_NAME);
+        store.put({
+          id: mediaId,
+          blob: file,
+          mimeType: file.type || 'video/mp4',
+          fileName: file.name || 'video.mp4',
+          size: file.size || 0,
+          savedAt: Date.now()
         });
-      } catch { return null; }
-    }
-    async function deleteVideoFromIDB(mediaId) {
-      try {
-        const idb = await openMediaDB();
-        const tx = idb.transaction("videos", "readwrite");
-        tx.objectStore("videos").delete(mediaId);
-      } catch {}
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error || new Error('Lỗi lưu video vào IndexedDB'));
+      });
     }
 
-    async function uploadVideoToCloudinary(file) {
-      if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET) return "";
-      const fd = new FormData();
-      fd.append("file", file);
-      fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
-      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/video/upload`, {
-        method: "POST",
-        body: fd
+    async function getVideoFromIndexedDB(mediaId) {
+      if (!mediaId) return null;
+      const idb = await openMediaDB();
+      return new Promise((resolve, reject) => {
+        const tx = idb.transaction(MEDIA_STORE_NAME, 'readonly');
+        const store = tx.objectStore(MEDIA_STORE_NAME);
+        const req = store.get(mediaId);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error || new Error('Lỗi đọc video từ IndexedDB'));
       });
-      if (!res.ok) throw new Error("Cloudinary upload thất bại");
-      const data = await res.json();
-      return data.secure_url || "";
+    }
+
+    async function deleteVideoFromIndexedDB(mediaId) {
+      if (!mediaId) return;
+      try {
+        const idb = await openMediaDB();
+        const tx = idb.transaction(MEDIA_STORE_NAME, 'readwrite');
+        tx.objectStore(MEDIA_STORE_NAME).delete(mediaId);
+      } catch (err) {
+        console.warn('Không thể xóa video khỏi IndexedDB:', err.message);
+      }
+    }
+
+    async function hydrateVideoUrls(list) {
+      const videoPosts = (list || []).filter((p) => p && p.type === 'video' && p.mediaId);
+      if (videoPosts.length === 0) return;
+
+      await Promise.all(videoPosts.map(async (post) => {
+        if (videoUrlCache.has(post.mediaId)) return;
+        try {
+          const record = await getVideoFromIndexedDB(post.mediaId);
+          if (record && record.blob) {
+            const url = URL.createObjectURL(record.blob);
+            videoUrlCache.set(post.mediaId, url);
+            failedVideoIds.delete(post.mediaId);
+          } else {
+            failedVideoIds.add(post.mediaId);
+          }
+        } catch (err) {
+          console.warn('Hydrate video lỗi:', err.message);
+          failedVideoIds.add(post.mediaId);
+        }
+      }));
+    }
+
+    function renderVideoPlayerMarkup(post, sizeClass = 'aspect-video w-full') {
+      const mediaId = post.mediaId || '';
+      const cachedUrl = mediaId ? videoUrlCache.get(mediaId) : '';
+      const directUrl = (!mediaId && post.mediaUrl && !post.mediaUrl.startsWith('blob:')) ? post.mediaUrl : '';
+      const src = cachedUrl || directUrl;
+      const missingNotice = `
+        <div class="${sizeClass} bg-slate-100 border border-slate-200 flex flex-col items-center justify-center p-4 text-center text-slate-500">
+          <i class="fa-solid fa-film text-2xl text-slate-400 mb-1.5"></i>
+          <div class="text-xs font-extrabold text-slate-600">Video không còn khả dụng trên thiết bị này</div>
+          <div class="text-[11px] font-medium text-slate-400 mt-0.5">${escapeHtml(post.fileName || 'Có thể mở ở thiết bị khác hoặc dữ liệu bộ nhớ đã bị xóa.')}</div>
+        </div>
+      `;
+
+      if (!src || (mediaId && failedVideoIds.has(mediaId))) {
+        return missingNotice;
+      }
+
+      const fallbackId = escapeHtml(post.id || mediaId || 'vid');
+      return `
+        <div id="vidWrap-${fallbackId}" class="${sizeClass} bg-slate-900 overflow-hidden relative">
+          <video controls playsinline webkit-playsinline preload="metadata" src="${escapeHtml(src)}"
+            onerror="handleVideoError('${escapeHtml(mediaId)}', '${fallbackId}', '${escapeHtml(post.fileName || '')}')"
+            class="w-full h-full object-cover"></video>
+        </div>
+      `;
+    }
+
+    window.handleVideoError = function(mediaId, wrapId, fileName) {
+      if (mediaId) {
+        failedVideoIds.add(mediaId);
+        const cached = videoUrlCache.get(mediaId);
+        if (cached) {
+          URL.revokeObjectURL(cached);
+          videoUrlCache.delete(mediaId);
+        }
+      }
+      const wrap = document.getElementById(`vidWrap-${wrapId}`);
+      if (wrap) {
+        wrap.className = 'aspect-video w-full bg-slate-100 border border-slate-200 flex flex-col items-center justify-center p-4 text-center text-slate-500';
+        wrap.innerHTML = `
+          <i class="fa-solid fa-triangle-exclamation text-xl text-amber-500 mb-1"></i>
+          <div class="text-xs font-extrabold text-slate-600">Không thể phát video này</div>
+          <div class="text-[11px] font-medium text-slate-400 mt-0.5">${escapeHtml(fileName || 'Dữ liệu video không tồn tại trong bộ nhớ trình duyệt.')}</div>
+        `;
+      }
+    };
+
+    // -------------------- FIREBASE INIT --------------------
+    async function initFirebase() {
+      try {
+        const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+          ? JSON.parse(__firebase_config)
+          : FIREBASE_CONFIG;
+
+        const app = initializeApp(firebaseConfig);
+        try {
+          if (await isAnalyticsSupported()) {
+            analytics = getAnalytics(app);
+          }
+        } catch {
+          analytics = null;
+        }
+
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        if (!currentUser) return;
+
+        useFirestore = true;
+
+        const postsRef = collection(db, 'artifacts', appId, 'public', 'data', 'posts');
+        onSnapshot(postsRef, async (snapshot) => {
+          const fetched = [];
+          snapshot.forEach((docSnap) => {
+            fetched.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          posts = fetched.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          saveToStorage(STORAGE_POSTS_KEY, posts);
+          await hydrateVideoUrls(posts);
+          renderAll();
+        }, (err) => {
+          console.warn('Firestore posts listener fallback:', err.message);
+        });
+
+        const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'general');
+        onSnapshot(settingsRef, (docSnap) => {
+          if (docSnap.exists()) {
+            settings = { ...DEFAULT_SETTINGS, ...docSnap.data() };
+            saveToStorage(STORAGE_SETTINGS_KEY, settings);
+            applySettingsToUI();
+          }
+        }, (err) => {
+          console.warn('Firestore settings listener fallback:', err.message);
+        });
+
+        const adminsRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'admins');
+        onSnapshot(adminsRef, (docSnap) => {
+          if (docSnap.exists() && Array.isArray(docSnap.data().list)) {
+            subAdmins = docSnap.data().list;
+            saveToStorage(STORAGE_ADMINS_KEY, subAdmins);
+            renderAdmin();
+          }
+        }, (err) => {
+          console.warn('Firestore admins listener fallback:', err.message);
+        });
+
+        const membersRef = collection(db, 'artifacts', appId, 'public', 'data', 'members');
+        const usersRef = collection(db, 'artifacts', appId, 'public', 'data', 'users');
+
+        function syncMembersSnapshot(snapshot) {
+          const fetchedMembers = [];
+          snapshot.forEach((docSnap) => {
+            const data = docSnap.data() || {};
+            const { password, passwordHash, ...safeData } = data;
+            fetchedMembers.push({ id: docSnap.id, ...safeData });
+          });
+          if (fetchedMembers.length > 0) {
+            const byPhone = new Map();
+            [...fetchedMembers, ...members].forEach((m) => {
+              const key = normalizePhone(m.phone) || m.id;
+              const existing = byPhone.get(key);
+              const { password, ...safeItem } = m;
+              byPhone.set(key, { ...(existing || {}), ...safeItem });
+            });
+            members = Array.from(byPhone.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            saveToStorage(STORAGE_MEMBERS_KEY, members);
+            if (currentMember) {
+              const me = members.find((m) => normalizePhone(m.phone) === normalizePhone(currentMember.phone));
+              if (me) {
+                currentMember = {
+                  id: me.id,
+                  fullName: me.fullName,
+                  phone: me.phone,
+                  avatar: me.avatar || '',
+                  bio: me.bio || ''
+                };
+                saveToStorage(STORAGE_SESSION_KEY, currentMember);
+                syncAuthUI();
+              }
+            }
+            renderAll();
+          }
+        }
+
+        onSnapshot(membersRef, syncMembersSnapshot, (err) => {
+          console.warn('Firestore members listener fallback:', err.message);
+        });
+
+        onSnapshot(usersRef, syncMembersSnapshot, (err) => {
+          console.warn('Firestore users listener fallback:', err.message);
+        });
+      } catch (err) {
+        console.warn('Running in local/IndexedDB mode:', err.message);
+        useFirestore = false;
+      }
     }
 
     // -------------------- HELPERS --------------------
-    async function sha256(text) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    function timeAgo(ts) {
+      if (!ts) return 'Vừa xong';
+      const diff = Math.floor((Date.now() - ts) / 1000);
+      if (diff < 60) return 'Vừa xong';
+      if (diff < 3600) return `${Math.floor(diff / 60)} phút trước`;
+      if (diff < 86400) return `${Math.floor(diff / 3600)} giờ trước`;
+      return `${Math.floor(diff / 86400)} ngày trước`;
     }
+
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, (m) => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
     }
-    function timeAgo(ts) {
-      if (!ts) return "Vừa xong";
-      const diff = Math.floor((Date.now() - ts) / 1000);
-      if (diff < 60) return "Vừa xong";
-      if (diff < 3600) return `${Math.floor(diff / 60)} phút trước`;
-      if (diff < 86400) return `${Math.floor(diff / 3600)} giờ trước`;
-      return `${Math.floor(diff / 86400)} ngày trước`;
-    }
+
     function showToast(message, type = 'success') {
       const box = document.getElementById('toastBox');
       const el = document.createElement('div');
-      const styles = {
+      const colors = {
         success: 'bg-white border-emerald-200 text-emerald-700',
         info: 'bg-white border-sky-200 text-sky-700',
         error: 'bg-white border-rose-200 text-rose-600'
       };
       const icons = {
         success: 'fa-circle-check text-emerald-500',
-        info: 'fa-circle-info text-sky-500',
+        info: 'fa-sparkles text-sky-500',
         error: 'fa-circle-exclamation text-rose-500'
       };
-      el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border-2 shadow-lg text-sm font-bold fade-in ${styles[type] || styles.success}`;
+      el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border-2 shadow-lg text-sm font-bold fade-in ${colors[type] || colors.success}`;
       el.innerHTML = `<i class="fa-solid ${icons[type] || icons.success}"></i><span>${escapeHtml(message)}</span>`;
       box.appendChild(el);
-      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.3s'; setTimeout(() => el.remove(), 300); }, 3200);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
     }
 
-    function saveLocalState() {
-      try {
-        localStorage.setItem(LS_POSTS, JSON.stringify(posts));
-        localStorage.setItem(LS_USERS, JSON.stringify(users));
-        localStorage.setItem(LS_ADMINS, JSON.stringify(subAdmins));
-        localStorage.setItem(LS_SETTINGS, JSON.stringify(settings));
-      } catch (e) { console.warn("localStorage limit:", e); }
-    }
-    function loadLocalState() {
-      try { posts = JSON.parse(localStorage.getItem(LS_POSTS) || "[]"); } catch { posts = []; }
-      try { users = JSON.parse(localStorage.getItem(LS_USERS) || "[]"); } catch { users = []; }
-      try { subAdmins = JSON.parse(localStorage.getItem(LS_ADMINS) || "[]"); } catch { subAdmins = []; }
-      try { settings = { ...DEFAULT_SETTINGS, ...(JSON.parse(localStorage.getItem(LS_SETTINGS) || "{}")) }; } catch { settings = { ...DEFAULT_SETTINGS }; }
-      try {
-        const savedPhone = localStorage.getItem(LS_SESSION_USER);
-        if (savedPhone) currentMember = users.find(u => u.phone === savedPhone) || null;
-      } catch {}
-    }
-
-    function updateDbBadge(online) {
-      const badge = document.getElementById('dbStatusBadge');
-      const banner = document.getElementById('localModeBanner');
-      if (online) {
-        badge.className = "mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
-        badge.textContent = "● DB: Online (Đồng bộ đa thiết bị)";
-        banner.classList.add('hidden');
-      } else {
-        badge.className = "mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200";
-        badge.textContent = "● DB: Local (1 thiết bị)";
-        banner.classList.remove('hidden');
-      }
-    }
-
-    // -------------------- FIREBASE INIT --------------------
-    async function initFirebase() {
-      if (!hasRealFirebaseConfig(FIREBASE_CONFIG)) {
-        updateDbBadge(false);
-        return;
-      }
-      try {
-        const app = initializeApp(FIREBASE_CONFIG);
-        const auth = getAuth(app);
-        db = getFirestore(app);
-        await signInAnonymously(auth);
-        useFirestore = true;
-        updateDbBadge(true);
-
-        onSnapshot(collection(db, 'artifacts', APP_ID, 'public', 'data', 'posts'), (snap) => {
-          const arr = [];
-          snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
-          posts = arr.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          renderAll();
-        });
-
-        onSnapshot(collection(db, 'artifacts', APP_ID, 'public', 'data', 'users'), (snap) => {
-          const arr = [];
-          snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
-          users = arr.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          const savedPhone = localStorage.getItem(LS_SESSION_USER);
-          if (savedPhone) currentMember = users.find(u => u.phone === savedPhone) || currentMember;
-          updateMemberUI();
-          renderAll();
-        });
-
-        onSnapshot(collection(db, 'artifacts', APP_ID, 'public', 'data', 'admins'), (snap) => {
-          const arr = [];
-          snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
-          subAdmins = arr;
-          renderAdmin();
-        });
-
-        onSnapshot(doc(db, 'artifacts', APP_ID, 'public', 'data', 'settings', 'general'), (d) => {
-          if (d.exists()) {
-            settings = { ...DEFAULT_SETTINGS, ...d.data() };
-            applySettingsToUI();
-          }
-        });
-      } catch (err) {
-        console.warn("Firebase fallback to local:", err);
-        useFirestore = false;
-        updateDbBadge(false);
-      }
-    }
-
-    // -------------------- PETALS & SETTINGS --------------------
     function createPetals() {
       const layer = document.getElementById('petalsLayer');
-      for (let i = 0; i < 12; i++) {
+      if (!layer || layer.childElementCount > 0) return;
+      for (let i = 0; i < 14; i++) {
         const p = document.createElement('div');
         p.className = 'petal';
         p.style.left = `${Math.random() * 100}%`;
         p.style.animationDuration = `${8 + Math.random() * 8}s`;
-        p.style.animationDelay = `${Math.random() * 8}s`;
+        p.style.animationDelay = `${Math.random() * 10}s`;
+        p.style.width = `${10 + Math.random() * 8}px`;
+        p.style.height = `${8 + Math.random() * 6}px`;
         layer.appendChild(p);
       }
     }
@@ -946,176 +1247,164 @@
       document.getElementById('setDonateNote').value = settings.donateNote;
     }
 
-    // -------------------- NAVIGATION & HIDDEN ADMIN TRIGGER --------------------
-    window.switchTab = function(tab) {
-      document.getElementById('homeView').classList.toggle('hidden', tab !== 'home');
-      document.getElementById('adminView').classList.toggle('hidden', tab !== 'admin');
-      if (tab === 'admin') renderAdmin();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    let tapCount = 0;
-    let tapTimer = null;
-    document.getElementById('secretAdminTrigger').addEventListener('click', () => {
-      tapCount++;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => { tapCount = 0; }, 900);
-      if (tapCount >= 3) {
-        tapCount = 0;
-        switchTab('admin');
-      }
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
-        e.preventDefault();
-        switchTab('admin');
-      }
-    });
-
-    // -------------------- MEMBER AUTH & PROFILE --------------------
-    function getMemberByPhone(phone) {
-      return users.find(u => u.phone === phone) || null;
+    // -------------------- MEMBER AUTH (SHA-256) --------------------
+    async function hashPassword(password) {
+      const enc = new TextEncoder();
+      const buf = await crypto.subtle.digest('SHA-256', enc.encode(password));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
     }
 
-    function updateMemberUI() {
-      const label = document.getElementById('navAuthLabel');
-      const prompt = document.getElementById('postLoginPrompt');
-      const form = document.getElementById('postForm');
-      const badge = document.getElementById('composerUserBadge');
-      const nameSpan = document.getElementById('composerUserName');
-
-      if (currentMember) {
-        label.textContent = currentMember.name;
-        prompt.classList.add('hidden');
-        form.classList.remove('hidden');
-        badge.classList.remove('hidden');
-        badge.classList.add('inline-flex');
-        nameSpan.textContent = `🥕 ${currentMember.name}`;
-      } else {
-        label.textContent = 'Đăng nhập';
-        prompt.classList.remove('hidden');
-        form.classList.add('hidden');
-        badge.classList.add('hidden');
-        badge.classList.remove('inline-flex');
+    function formatDateVN(ts) {
+      if (!ts) return '—';
+      try {
+        return new Date(ts).toLocaleDateString('vi-VN');
+      } catch {
+        return '—';
       }
     }
 
-    window.openAuthOrProfileModal = function() {
-      if (currentMember) {
-        openProfileModal();
+    function syncAuthUI() {
+      const authLabel = document.getElementById('navAuthLabel');
+      const authBtn = document.getElementById('navAuthBtn');
+      const authIcon = document.getElementById('navAuthIcon');
+      const authAvatarWrap = document.getElementById('navAuthAvatarWrap');
+      const profileBtn = document.getElementById('navProfileBtn');
+      const gateAvatarWrap = document.getElementById('gateAvatarWrap');
+      const gateText = document.getElementById('authGateText');
+      const gateBio = document.getElementById('authGateBio');
+      const gateLoginBtn = document.getElementById('gateLoginBtn');
+      const gateProfileBtn = document.getElementById('gateProfileBtn');
+      const gateLogoutBtn = document.getElementById('gateLogoutBtn');
+      const authorInput = document.getElementById('postAuthor');
+
+      if (currentMember && currentMember.fullName) {
+        const latest = members.find((m) => normalizePhone(m.phone) === normalizePhone(currentMember.phone)) || currentMember;
+        const avatar = latest.avatar || '';
+        const bio = latest.bio || '';
+
+        authLabel.textContent = latest.fullName.split(' ').slice(-1)[0] || latest.fullName;
+        authBtn.className = 'px-3 sm:px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 bg-orange-50 text-orange-600 border border-orange-200';
+        authIcon.classList.add('hidden');
+        authAvatarWrap.classList.remove('hidden');
+        authAvatarWrap.classList.add('flex');
+        authAvatarWrap.innerHTML = avatar
+          ? `<img src="${escapeHtml(avatar)}" alt="Avatar" class="w-full h-full object-cover" />`
+          : escapeHtml((latest.fullName || 'C')[0].toUpperCase());
+
+        profileBtn.classList.remove('hidden');
+        profileBtn.classList.add('flex');
+
+        gateAvatarWrap.classList.remove('hidden');
+        gateAvatarWrap.classList.add('flex');
+        gateAvatarWrap.innerHTML = avatar
+          ? `<img src="${escapeHtml(avatar)}" alt="Avatar" class="w-full h-full object-cover" />`
+          : escapeHtml((latest.fullName || 'C')[0].toUpperCase());
+
+        gateText.textContent = `Đang đăng nhập: ${latest.fullName} (${latest.phone})`;
+        if (bio) {
+          gateBio.textContent = `Tiểu sử: “${bio}”`;
+          gateBio.classList.remove('hidden');
+        } else {
+          gateBio.textContent = '';
+          gateBio.classList.add('hidden');
+        }
+
+        gateLoginBtn.classList.add('hidden');
+        gateProfileBtn.classList.remove('hidden');
+        gateLogoutBtn.classList.remove('hidden');
+        authorInput.value = latest.fullName;
       } else {
-        openAuthModal('login');
-      }
-    };
-    window.openAuthModal = function(mode = 'login') {
-      switchAuthMode(mode);
-      document.getElementById('authModal').classList.remove('hidden');
-    };
-    window.closeAuthModal = () => document.getElementById('authModal').classList.add('hidden');
+        authLabel.textContent = 'Đăng nhập';
+        authBtn.className = 'px-3 sm:px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 text-slate-600 hover:text-orange-500 hover:bg-white/70';
+        authIcon.classList.remove('hidden');
+        authAvatarWrap.classList.add('hidden');
+        authAvatarWrap.classList.remove('flex');
+        authAvatarWrap.innerHTML = '';
 
-    window.switchAuthMode = function(mode) {
-      const isLogin = mode === 'login';
-      document.getElementById('memberLoginForm').classList.toggle('hidden', !isLogin);
-      document.getElementById('memberRegisterForm').classList.toggle('hidden', isLogin);
-      document.getElementById('authTabLogin').className = isLogin
-        ? 'flex-1 py-2 rounded-xl text-sm font-bold bg-white text-orange-600 shadow-sm transition'
-        : 'flex-1 py-2 rounded-xl text-sm font-bold text-slate-500 transition';
-      document.getElementById('authTabRegister').className = !isLogin
-        ? 'flex-1 py-2 rounded-xl text-sm font-bold bg-white text-orange-600 shadow-sm transition'
-        : 'flex-1 py-2 rounded-xl text-sm font-bold text-slate-500 transition';
-    };
+        profileBtn.classList.add('hidden');
+        profileBtn.classList.remove('flex');
 
-    document.getElementById('memberRegisterForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = document.getElementById('regName').value.trim();
-      const phone = document.getElementById('regPhone').value.trim();
-      const pwd = document.getElementById('regPassword').value;
-      if (!name || !phone || !pwd) return;
-      if (getMemberByPhone(phone)) {
-        showToast('Số điện thoại này đã được đăng ký!', 'error');
-        return;
-      }
-      const passwordHash = await sha256(pwd);
-      const newUser = { name, phone, passwordHash, avatar: '', bio: '', createdAt: Date.now() };
-      if (useFirestore) {
-        const ref = await addDoc(collection(db, 'artifacts', APP_ID, 'public', 'data', 'users'), newUser);
-        currentMember = { id: ref.id, ...newUser };
-      } else {
-        currentMember = { id: `u-${Date.now()}`, ...newUser };
-        users.unshift(currentMember);
-        saveLocalState();
-      }
-      localStorage.setItem(LS_SESSION_USER, phone);
-      e.target.reset();
-      closeAuthModal();
-      updateMemberUI();
-      renderAll();
-      showToast(`Chào mừng ${name} đến với Trạm Fan Carrot🥕`);
-    });
+        gateAvatarWrap.classList.add('hidden');
+        gateAvatarWrap.classList.remove('flex');
+        gateAvatarWrap.innerHTML = '';
 
-    document.getElementById('memberLoginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const phone = document.getElementById('loginPhone').value.trim();
-      const pwd = document.getElementById('loginPassword').value;
-      const user = getMemberByPhone(phone);
-      if (!user) {
-        showToast('Không tìm thấy tài khoản với SĐT này!', 'error');
-        return;
-      }
-      const hash = await sha256(pwd);
-      if (hash !== user.passwordHash) {
-        showToast('Mật khẩu chưa đúng!', 'error');
-        return;
-      }
-      currentMember = user;
-      localStorage.setItem(LS_SESSION_USER, phone);
-      e.target.reset();
-      closeAuthModal();
-      updateMemberUI();
-      showToast(`Đăng nhập thành công! Chào ${user.name} 🥕`);
-    });
+        gateText.textContent = 'Bạn cần đăng nhập hoặc đăng ký tài khoản để đăng bài chia sẻ thật cho Trạm Fan Carrot🥕.';
+        gateBio.textContent = '';
+        gateBio.classList.add('hidden');
 
-    window.logoutMember = function() {
-      currentMember = null;
-      localStorage.removeItem(LS_SESSION_USER);
-      closeProfileModal();
-      updateMemberUI();
-      showToast('Đã đăng xuất tài khoản', 'info');
-    };
+        gateLoginBtn.classList.remove('hidden');
+        gateProfileBtn.classList.add('hidden');
+        gateLogoutBtn.classList.add('hidden');
+        authorInput.value = '';
+      }
+    }
 
+    // -------------------- MEMBER PROFILE EDIT --------------------
     window.openProfileModal = function() {
-      if (!currentMember) return;
-      uploadedAvatarDataUrl = "";
-      document.getElementById('profileAvatarUrl').value = currentMember.avatar && currentMember.avatar.startsWith('http') ? currentMember.avatar : '';
-      document.getElementById('profileBioInput').value = currentMember.bio || '';
-      const img = document.getElementById('profileAvatarPreview');
+      if (!currentMember) {
+        openAuthModal('login');
+        return;
+      }
+      const latest = members.find((m) => normalizePhone(m.phone) === normalizePhone(currentMember.phone)) || currentMember;
+      profileAvatarDataUrl = '';
+      document.getElementById('profileAvatarFileInput').value = '';
+      document.getElementById('profileAvatarFileName').textContent = 'Tải ảnh đại diện từ máy (< 1.5MB)';
+      document.getElementById('profileAvatarUrl').value = (latest.avatar && !latest.avatar.startsWith('data:')) ? latest.avatar : '';
+      document.getElementById('profileBioInput').value = latest.bio || '';
+      document.getElementById('profileBioCount').textContent = (latest.bio || '').length;
+      document.getElementById('profileMemberMeta').textContent = `${latest.fullName} • ${latest.phone}`;
+      updateProfileAvatarPreview(latest.avatar || '', latest.fullName);
+      document.getElementById('profileModal').classList.remove('hidden');
+    };
+
+    window.closeProfileModal = function() {
+      document.getElementById('profileModal').classList.add('hidden');
+    };
+
+    function updateProfileAvatarPreview(src, name) {
+      const img = document.getElementById('profileAvatarPreviewImg');
       const fb = document.getElementById('profileAvatarFallback');
-      if (currentMember.avatar) {
-        img.src = currentMember.avatar;
+      fb.textContent = (name || currentMember?.fullName || 'C')[0].toUpperCase();
+      if (src) {
+        img.src = src;
         img.classList.remove('hidden');
         fb.classList.add('hidden');
       } else {
+        img.removeAttribute('src');
         img.classList.add('hidden');
         fb.classList.remove('hidden');
-        fb.textContent = (currentMember.name || 'U')[0].toUpperCase();
       }
-      document.getElementById('profileModal').classList.remove('hidden');
-    };
-    window.closeProfileModal = () => document.getElementById('profileModal').classList.add('hidden');
+    }
 
-    document.getElementById('profileAvatarInput').addEventListener('change', (e) => {
+    window.clearProfileAvatar = function() {
+      profileAvatarDataUrl = '';
+      document.getElementById('profileAvatarFileInput').value = '';
+      document.getElementById('profileAvatarUrl').value = '';
+      document.getElementById('profileAvatarFileName').textContent = 'Tải ảnh đại diện từ máy (< 1.5MB)';
+      updateProfileAvatarPreview('', currentMember?.fullName);
+    };
+
+    document.getElementById('profileAvatarUrl').addEventListener('input', (e) => {
+      if (profileAvatarDataUrl) return;
+      updateProfileAvatarPreview(e.target.value.trim(), currentMember?.fullName);
+    });
+
+    document.getElementById('profileBioInput').addEventListener('input', (e) => {
+      document.getElementById('profileBioCount').textContent = e.target.value.length;
+    });
+
+    document.getElementById('profileAvatarFileInput').addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       if (file.size > 1.5 * 1024 * 1024) {
-        showToast('Ảnh đại diện nên dưới 1.5MB nha!', 'error');
+        showToast('Ảnh đại diện tối đa 1.5MB nha!', 'error');
         return;
       }
       const reader = new FileReader();
       reader.onload = (ev) => {
-        uploadedAvatarDataUrl = ev.target.result;
-        document.getElementById('profileAvatarPreview').src = uploadedAvatarDataUrl;
-        document.getElementById('profileAvatarPreview').classList.remove('hidden');
-        document.getElementById('profileAvatarFallback').classList.add('hidden');
+        profileAvatarDataUrl = ev.target.result;
+        document.getElementById('profileAvatarFileName').textContent = file.name.slice(0, 22);
+        updateProfileAvatarPreview(profileAvatarDataUrl, currentMember?.fullName);
       };
       reader.readAsDataURL(file);
     });
@@ -1123,206 +1412,402 @@
     document.getElementById('profileForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!currentMember) return;
-      const newBio = document.getElementById('profileBioInput').value.trim();
-      const urlAvatar = document.getElementById('profileAvatarUrl').value.trim();
-      const newAvatar = uploadedAvatarDataUrl || urlAvatar || currentMember.avatar || '';
+      const avatar = profileAvatarDataUrl || document.getElementById('profileAvatarUrl').value.trim() || '';
+      const bio = document.getElementById('profileBioInput').value.trim();
+      const phoneKey = normalizePhone(currentMember.phone);
 
-      currentMember.bio = newBio;
-      currentMember.avatar = newAvatar;
-
-      const idx = users.findIndex(u => u.phone === currentMember.phone);
+      const idx = members.findIndex((m) => normalizePhone(m.phone) === phoneKey);
       if (idx >= 0) {
-        users[idx].bio = newBio;
-        users[idx].avatar = newAvatar;
+        members[idx] = { ...members[idx], avatar, bio };
+      } else {
+        members.unshift({
+          id: currentMember.id || `mem-${phoneKey}`,
+          fullName: currentMember.fullName,
+          phone: currentMember.phone,
+          avatar,
+          bio,
+          createdAt: Date.now()
+        });
+      }
+      saveToStorage(STORAGE_MEMBERS_KEY, members);
+
+      currentMember = { ...currentMember, avatar, bio };
+      saveToStorage(STORAGE_SESSION_KEY, currentMember);
+
+      posts = posts.map((p) => {
+        if ((p.memberId && p.memberId === currentMember.id) || (p.authorPhone && normalizePhone(p.authorPhone) === phoneKey)) {
+          return { ...p, authorAvatar: avatar, authorBio: bio };
+        }
+        return p;
+      });
+      saveToStorage(STORAGE_POSTS_KEY, posts);
+
+      if (useFirestore && currentUser) {
+        const docId = currentMember.id || `mem-${phoneKey}`;
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'members', docId), { avatar, bio }, { merge: true });
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', docId), { avatar, bio }, { merge: true });
+        } catch (err) {
+          console.warn('Firestore profile sync fallback:', err.message);
+        }
       }
 
-      if (useFirestore && currentMember.id && !currentMember.id.startsWith('u-')) {
-        await updateDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'users', currentMember.id), {
-          bio: newBio,
-          avatar: newAvatar
-        });
-      } else {
-        saveLocalState();
-      }
-      closeProfileModal();
+      syncAuthUI();
       renderAll();
-      showToast('Đã cập nhật hồ sơ thành công ✨');
+      closeProfileModal();
+      showToast('Đã cập nhật ảnh đại diện và tiểu sử 🥕');
     });
 
-    // -------------------- POST COMPOSER --------------------
-    window.selectPostType = function(type) {
-      document.getElementById('postType').value = type;
-      document.querySelectorAll('.post-type-btn').forEach(btn => {
-        const active = btn.dataset.type === type;
-        btn.className = active
-          ? 'post-type-btn py-2.5 rounded-2xl border-2 border-orange-400 bg-orange-50 text-orange-600 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition'
-          : 'post-type-btn py-2.5 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-500 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition';
-      });
-      document.getElementById('imageInputGroup').classList.toggle('hidden', type !== 'image');
-      document.getElementById('videoInputGroup').classList.toggle('hidden', type !== 'video');
+    // -------------------- AUTH MODAL HANDLERS --------------------
+    window.openAuthModal = function(mode = 'login') {
+      switchAuthMode(mode);
+      document.getElementById('authModal').classList.remove('hidden');
     };
 
-    document.getElementById('postImageInput').addEventListener('change', (e) => {
+    window.closeAuthModal = function() {
+      document.getElementById('authModal').classList.add('hidden');
+      document.getElementById('authLoginError').classList.add('hidden');
+      document.getElementById('authRegisterError').classList.add('hidden');
+    };
+
+    window.switchAuthMode = function(mode) {
+      const isLogin = mode === 'login';
+      const loginForm = document.getElementById('memberLoginForm');
+      const registerForm = document.getElementById('memberRegisterForm');
+      const tabLogin = document.getElementById('authTabLogin');
+      const tabRegister = document.getElementById('authTabRegister');
+
+      loginForm.classList.toggle('hidden', !isLogin);
+      registerForm.classList.toggle('hidden', isLogin);
+      tabLogin.className = isLogin
+        ? 'py-2 rounded-xl text-xs font-extrabold bg-white text-orange-500 shadow-sm transition'
+        : 'py-2 rounded-xl text-xs font-extrabold text-slate-500 hover:text-slate-700 transition';
+      tabRegister.className = !isLogin
+        ? 'py-2 rounded-xl text-xs font-extrabold bg-white text-orange-500 shadow-sm transition'
+        : 'py-2 rounded-xl text-xs font-extrabold text-slate-500 hover:text-slate-700 transition';
+    };
+
+    window.logoutMember = function() {
+      currentMember = null;
+      saveToStorage(STORAGE_SESSION_KEY, null);
+      syncAuthUI();
+      showToast('Đã đăng xuất tài khoản thành viên', 'info');
+    };
+
+    document.getElementById('memberLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const phone = normalizePhone(document.getElementById('loginPhone').value);
+      const password = document.getElementById('loginPassword').value;
+      const errEl = document.getElementById('authLoginError');
+
+      const found = members.find((m) => normalizePhone(m.phone) === phone);
+      if (!found) {
+        errEl.textContent = 'Không tìm thấy tài khoản với số điện thoại này.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const passwordHash = await hashPassword(password);
+      if (found.passwordHash !== passwordHash) {
+        errEl.textContent = 'Mật khẩu chưa chính xác.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      currentMember = {
+        id: found.id,
+        fullName: found.fullName,
+        phone: found.phone,
+        avatar: found.avatar || '',
+        bio: found.bio || ''
+      };
+      saveToStorage(STORAGE_SESSION_KEY, currentMember);
+      e.target.reset();
+      errEl.classList.add('hidden');
+      closeAuthModal();
+      syncAuthUI();
+      showToast(`Chào mừng ${found.fullName} quay lại 🥕`);
+    });
+
+    document.getElementById('memberRegisterForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('registerFullName').value.trim();
+      const phone = normalizePhone(document.getElementById('registerPhone').value);
+      const password = document.getElementById('registerPassword').value;
+      const errEl = document.getElementById('authRegisterError');
+
+      if (!fullName || phone.length < 8) {
+        errEl.textContent = 'Vui lòng nhập họ và tên và số điện thoại hợp lệ.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (members.some((m) => normalizePhone(m.phone) === phone)) {
+        errEl.textContent = 'Số điện thoại này đã được đăng ký. Hãy chuyển sang Đăng nhập.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const passwordHash = await hashPassword(password);
+      const newMember = {
+        id: `mem-${phone}-${Date.now()}`,
+        fullName,
+        phone,
+        passwordHash,
+        avatar: '',
+        bio: '',
+        createdAt: Date.now()
+      };
+
+      members.unshift(newMember);
+      saveToStorage(STORAGE_MEMBERS_KEY, members);
+
+      if (useFirestore && currentUser) {
+        try {
+          const { passwordHash: _ignored, ...publicProfile } = newMember;
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'members', newMember.id), publicProfile);
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', newMember.id), publicProfile);
+        } catch (err) {
+          console.warn('Firestore member register fallback:', err.message);
+        }
+      }
+
+      currentMember = {
+        id: newMember.id,
+        fullName: newMember.fullName,
+        phone: newMember.phone,
+        avatar: '',
+        bio: ''
+      };
+      saveToStorage(STORAGE_SESSION_KEY, currentMember);
+      e.target.reset();
+      errEl.classList.add('hidden');
+      closeAuthModal();
+      syncAuthUI();
+      renderAdminMembers();
+      showToast(`Đăng ký thành công! Chào ${fullName} 🥕`);
+    });
+
+    // -------------------- TABS --------------------
+    window.switchTab = function(tab) {
+      const homeView = document.getElementById('homeView');
+      const adminView = document.getElementById('adminView');
+      const navHome = document.getElementById('navHomeBtn');
+
+      if (tab === 'home') {
+        homeView.classList.remove('hidden');
+        adminView.classList.add('hidden');
+        navHome.className = 'px-3.5 sm:px-5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 bg-white text-sky-600 shadow-sm';
+      } else {
+        homeView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        navHome.className = 'px-3.5 sm:px-5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 text-slate-600 hover:text-sky-600 hover:bg-white/70';
+        renderAdmin();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // -------------------- POST FORM --------------------
+    window.selectPostType = function(type) {
+      document.getElementById('postType').value = type;
+      document.querySelectorAll('.post-type-btn').forEach((btn) => {
+        const active = btn.dataset.type === type;
+        btn.className = active
+          ? 'post-type-btn py-2.5 rounded-2xl border-2 border-pink-400 bg-pink-50 text-pink-600 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition'
+          : 'post-type-btn py-2.5 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-500 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition';
+      });
+
+      const mediaGroup = document.getElementById('mediaInputGroup');
+      const imageWrap = document.getElementById('imageInputWrap');
+      const videoWrap = document.getElementById('videoUploadWrap');
+
+      if (type === 'story') {
+        mediaGroup.classList.add('hidden');
+        clearUploadedImage();
+        clearUploadedVideo();
+      } else if (type === 'video') {
+        mediaGroup.classList.remove('hidden');
+        imageWrap.classList.add('hidden');
+        videoWrap.classList.remove('hidden');
+        clearUploadedImage();
+      } else {
+        mediaGroup.classList.remove('hidden');
+        imageWrap.classList.remove('hidden');
+        videoWrap.classList.add('hidden');
+        clearUploadedVideo();
+      }
+    };
+
+    document.getElementById('postFileInput').addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       if (file.size > 1.5 * 1024 * 1024) {
-        showToast('Vui lòng chọn ảnh dưới 1.5MB!', 'error');
+        showToast('Ảnh hơi nặng rồi, vui lòng chọn ảnh dưới 1.5MB nha!', 'error');
         return;
       }
       const reader = new FileReader();
       reader.onload = (ev) => {
         uploadedImageDataUrl = ev.target.result;
-        document.getElementById('imagePreviewImg').src = uploadedImageDataUrl;
-        document.getElementById('imagePreviewBox').classList.remove('hidden');
-        document.getElementById('uploadImageName').textContent = file.name.slice(0, 18);
+        document.getElementById('mediaPreviewImg').src = uploadedImageDataUrl;
+        document.getElementById('mediaPreviewBox').classList.remove('hidden');
+        document.getElementById('uploadFileName').textContent = file.name.slice(0, 18);
       };
       reader.readAsDataURL(file);
     });
+
     window.clearUploadedImage = function() {
-      uploadedImageDataUrl = "";
-      document.getElementById('postImageInput').value = "";
-      document.getElementById('imagePreviewBox').classList.add('hidden');
-      document.getElementById('uploadImageName').textContent = "Chọn ảnh...";
+      uploadedImageDataUrl = '';
+      document.getElementById('postFileInput').value = '';
+      document.getElementById('mediaPreviewBox').classList.add('hidden');
+      document.getElementById('uploadFileName').textContent = 'Chọn ảnh cute...';
     };
 
     document.getElementById('postVideoInput').addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
+      if (!file.type.startsWith('video/')) {
+        showToast('Vui lòng chọn đúng tệp video (MP4, WebM, MOV...) nha!', 'error');
+        e.target.value = '';
+        return;
+      }
+      const videoNameEl = document.getElementById('uploadVideoFileName');
+      const previewBox = document.getElementById('videoPreviewBox');
+      const previewEl = document.getElementById('videoPreviewEl');
+      videoNameEl.textContent = file.name.length > 26 ? `${file.name.slice(0, 26)}...` : file.name;
+
+      if (uploadedVideoPreviewUrl) {
+        URL.revokeObjectURL(uploadedVideoPreviewUrl);
+      }
       uploadedVideoFile = file;
-      if (uploadedVideoPreviewUrl) URL.revokeObjectURL(uploadedVideoPreviewUrl);
+      uploadedVideoMeta = {
+        mimeType: file.type || 'video/mp4',
+        fileName: file.name || 'video.mp4',
+        size: file.size || 0
+      };
       uploadedVideoPreviewUrl = URL.createObjectURL(file);
-      document.getElementById('videoPreviewEl').src = uploadedVideoPreviewUrl;
-      document.getElementById('videoPreviewBox').classList.remove('hidden');
-      document.getElementById('uploadVideoName').textContent = file.name.slice(0, 22);
+      previewEl.src = uploadedVideoPreviewUrl;
+      previewBox.classList.remove('hidden');
     });
+
     window.clearUploadedVideo = function() {
+      if (uploadedVideoPreviewUrl) {
+        URL.revokeObjectURL(uploadedVideoPreviewUrl);
+      }
       uploadedVideoFile = null;
-      if (uploadedVideoPreviewUrl) { URL.revokeObjectURL(uploadedVideoPreviewUrl); uploadedVideoPreviewUrl = ""; }
-      document.getElementById('postVideoInput').value = "";
-      document.getElementById('videoPreviewEl').src = "";
-      document.getElementById('videoPreviewBox').classList.add('hidden');
-      document.getElementById('uploadVideoName').textContent = "Chọn video từ thiết bị...";
+      uploadedVideoPreviewUrl = '';
+      uploadedVideoMeta = null;
+      const input = document.getElementById('postVideoInput');
+      const previewEl = document.getElementById('videoPreviewEl');
+      const previewBox = document.getElementById('videoPreviewBox');
+      const nameEl = document.getElementById('uploadVideoFileName');
+      if (input) input.value = '';
+      if (previewEl) {
+        previewEl.pause();
+        previewEl.removeAttribute('src');
+        previewEl.load();
+      }
+      if (previewBox) previewBox.classList.add('hidden');
+      if (nameEl) nameEl.textContent = 'Chọn video từ thiết bị...';
     };
 
     document.getElementById('postForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!currentMember) { openAuthModal('login'); return; }
+      if (!currentMember || !currentMember.fullName) {
+        showToast('Vui lòng đăng nhập hoặc đăng ký tài khoản để đăng bài!', 'error');
+        openAuthModal('login');
+        return;
+      }
 
-      const type = document.getElementById('postType').value;
+      const latestMember = members.find((m) => normalizePhone(m.phone) === normalizePhone(currentMember.phone)) || currentMember;
+      const author = latestMember.fullName;
       const title = document.getElementById('postTitle').value.trim();
       const content = document.getElementById('postContent').value.trim();
-      if (!content) return;
+      const type = document.getElementById('postType').value;
+
+      if (!author || !content) return;
+      if (type === 'video' && !uploadedVideoFile) {
+        showToast('Bạn chưa chọn video từ thiết bị để tải lên nè!', 'error');
+        return;
+      }
 
       const btn = document.getElementById('submitPostBtn');
       btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Đang gửi...`;
 
-      let mediaUrl = "";
-      let mediaId = "";
-      let videoUrl = "";
+      let mediaId = '';
+      let mimeType = '';
+      let fileName = '';
+      let mediaUrl = '';
 
       try {
-        if (type === 'image') {
-          mediaUrl = uploadedImageDataUrl || document.getElementById('postImageUrl').value.trim();
-        } else if (type === 'video' && uploadedVideoFile) {
-          mediaId = `vid-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-          await saveVideoToIDB(mediaId, uploadedVideoFile);
-          if (CLOUDINARY_CLOUD_NAME && CLOUDINARY_UPLOAD_PRESET) {
-            videoUrl = await uploadVideoToCloudinary(uploadedVideoFile);
-          }
+        if (type === 'video' && uploadedVideoFile) {
+          mediaId = `vid-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+          mimeType = uploadedVideoMeta?.mimeType || uploadedVideoFile.type || 'video/mp4';
+          fileName = uploadedVideoMeta?.fileName || uploadedVideoFile.name || 'video.mp4';
+          await saveVideoToIndexedDB(mediaId, uploadedVideoFile);
+          videoUrlCache.set(mediaId, URL.createObjectURL(uploadedVideoFile));
+          failedVideoIds.delete(mediaId);
+        } else if (type === 'image') {
+          mediaUrl = uploadedImageDataUrl || document.getElementById('postMediaUrl').value.trim();
         }
 
         const newPost = {
-          author: currentMember.name,
-          authorPhone: currentMember.phone,
-          title: title || `Chia sẻ từ ${currentMember.name}`,
+          author,
+          authorPhone: latestMember.phone || '',
+          authorAvatar: latestMember.avatar || '',
+          authorBio: latestMember.bio || '',
+          memberId: latestMember.id || '',
+          title: title || `Chia sẻ từ ${author}`,
           content,
           type,
-          mediaUrl,
           mediaId,
-          videoUrl,
+          mimeType,
+          fileName,
+          mediaUrl: type === 'image' ? mediaUrl : '',
           status: 'pending',
           likes: 0,
           createdAt: Date.now()
         };
 
-        if (useFirestore) {
-          await addDoc(collection(db, 'artifacts', APP_ID, 'public', 'data', 'posts'), newPost);
+        if (useFirestore && currentUser) {
+          const postsRef = collection(db, 'artifacts', appId, 'public', 'data', 'posts');
+          await addDoc(postsRef, newPost);
         } else {
           posts.unshift({ id: `local-${Date.now()}`, ...newPost });
-          saveLocalState();
+          saveToStorage(STORAGE_POSTS_KEY, posts);
           renderAll();
         }
-
         e.target.reset();
         clearUploadedImage();
         clearUploadedVideo();
         selectPostType('image');
-        showToast('Đã gửi bài thành công! Chờ QTV duyệt nhé 🥕');
+        syncAuthUI();
+        showToast('Đã gửi bài thành công! Chờ Admin duyệt nhé 🥕');
       } catch (err) {
-        console.error(err);
-        showToast('Có lỗi khi gửi bài, thử lại nhé!', 'error');
+        console.error('Submit post error:', err);
+        showToast('Không thể lưu video vào bộ nhớ trình duyệt. Hãy thử lại!', 'error');
       } finally {
         btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i><span>Gửi bài duyệt</span>`;
       }
     });
 
-    // -------------------- VIDEO HYDRATION --------------------
-    window.handleVideoError = function(el) {
-      el.outerHTML = `<div class="aspect-video w-full rounded-xl bg-slate-800 text-slate-200 flex flex-col items-center justify-center p-4 text-center text-xs font-bold gap-1">
-        <i class="fa-solid fa-video-slash text-2xl text-amber-400"></i>
-        <span>Video này được lưu tạm trên thiết bị đã đăng tải.</span>
-        <span class="text-[11px] font-medium text-slate-400">Cấu hình Cloudinary để mọi thiết bị đều xem được.</span>
-      </div>`;
-    };
-
-    async function hydrateVideoElements() {
-      const els = document.querySelectorAll('video[data-media-id]');
-      for (const el of els) {
-        if (el.src && el.src.startsWith('http')) continue;
-        const mid = el.getAttribute('data-media-id');
-        if (!mid) continue;
-        if (videoBlobUrlCache.has(mid)) {
-          el.src = videoBlobUrlCache.get(mid);
-        } else {
-          const blob = await getVideoFromIDB(mid);
-          if (blob) {
-            const url = URL.createObjectURL(blob);
-            videoBlobUrlCache.set(mid, url);
-            el.src = url;
-          }
-        }
-      }
-    }
-
-    // -------------------- HOME FEED RENDER --------------------
+    // -------------------- HOME FEED --------------------
     window.setFilter = function(filter) {
       currentFilter = filter;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
         const active = btn.dataset.filter === filter;
         btn.className = active
-          ? 'filter-btn shrink-0 px-4 py-2 rounded-2xl text-sm font-bold bg-orange-500 text-white shadow-sm transition'
-          : 'filter-btn shrink-0 px-4 py-2 rounded-2xl text-sm font-bold bg-white text-slate-600 border border-slate-100 hover:border-orange-200 transition';
+          ? 'filter-btn shrink-0 px-4 py-2 rounded-2xl text-sm font-bold bg-orange-400 text-white shadow-sm transition'
+          : 'filter-btn shrink-0 px-4 py-2 rounded-2xl text-sm font-bold bg-white text-slate-600 border border-slate-100 hover:border-pink-200 transition';
       });
       renderHomePosts();
     };
-
-    function getAuthorProfile(post) {
-      const u = getMemberByPhone(post.authorPhone);
-      return {
-        name: u ? u.name : (post.author || 'Fan Carrot'),
-        avatar: u ? u.avatar : '',
-        bio: u ? u.bio : ''
-      };
-    }
 
     window.renderHomePosts = function() {
       const grid = document.getElementById('homeFeedGrid');
       const empty = document.getElementById('homeEmptyState');
       const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
 
-      const approved = posts.filter(p => p.status === 'approved').filter(p => {
+      const approved = posts.filter((p) => p.status === 'approved').filter((p) => {
         const matchType = currentFilter === 'all' || p.type === currentFilter;
         const matchQ = !q ||
           (p.author || '').toLowerCase().includes(q) ||
@@ -1336,55 +1821,54 @@
         empty.classList.remove('hidden');
         return;
       }
+
       empty.classList.add('hidden');
-
-      grid.innerHTML = approved.map(post => {
-        const prof = getAuthorProfile(post);
-        const avatarHtml = prof.avatar
-          ? `<img src="${escapeHtml(prof.avatar)}" class="w-9 h-9 rounded-full object-cover border border-orange-200 shrink-0" />`
-          : `<div class="w-9 h-9 rounded-full bg-gradient-to-br from-orange-400 to-pink-300 text-white font-black text-xs flex items-center justify-center shrink-0">${escapeHtml(prof.name[0].toUpperCase())}</div>`;
-
+      grid.innerHTML = approved.map((post) => {
         const badge = post.type === 'video'
-          ? '<span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-600 text-[11px] font-extrabold shrink-0">🎬 Video</span>'
+          ? '<span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-600 text-[11px] font-extrabold">🎬 Video</span>'
           : post.type === 'story'
-          ? '<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 text-[11px] font-extrabold shrink-0">💌 Tâm sự</span>'
-          : '<span class="px-2.5 py-1 rounded-full bg-orange-100 text-orange-600 text-[11px] font-extrabold shrink-0">🖼️ Ảnh</span>';
+          ? '<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 text-[11px] font-extrabold">💌 Tâm sự</span>'
+          : '<span class="px-2.5 py-1 rounded-full bg-pink-100 text-pink-600 text-[11px] font-extrabold">🖼️ Ảnh</span>';
 
         let mediaHtml = '';
-        if (post.type === 'image' && post.mediaUrl) {
-          mediaHtml = `<div class="aspect-[16/10] w-full bg-orange-50 overflow-hidden cursor-pointer" onclick="openDetailModal('${post.id}')">
-            <img src="${escapeHtml(post.mediaUrl)}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
-          </div>`;
-        } else if (post.type === 'video') {
-          mediaHtml = `<div class="aspect-video w-full bg-slate-900 overflow-hidden">
-            <video controls playsinline webkit-playsinline preload="metadata" ${post.videoUrl ? `src="${escapeHtml(post.videoUrl)}"` : ''} data-media-id="${escapeHtml(post.mediaId || '')}" onerror="handleVideoError(this)" class="w-full h-full object-contain"></video>
+        if (post.type === 'video') {
+          mediaHtml = renderVideoPlayerMarkup(post, 'aspect-video w-full');
+        } else if (post.type === 'image' && post.mediaUrl) {
+          mediaHtml = `<div class="aspect-[16/10] w-full bg-sky-50 overflow-hidden cursor-pointer" onclick="openDetailModal('${escapeHtml(post.id)}')">
+            <img src="${escapeHtml(post.mediaUrl)}" alt="${escapeHtml(post.title)}" onerror="this.src='https://placehold.co/600x375/FFD1DC/EA580C?text=Carrot'" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
           </div>`;
         }
 
+        const authorProfile = getMemberProfileByPost(post);
+
         return `
-          <article class="bg-white rounded-3xl border border-orange-100/80 shadow-card overflow-hidden flex flex-col hover:-translate-y-1 transition-all">
+          <article class="bg-white rounded-3xl border border-sky-100/80 shadow-card overflow-hidden flex flex-col hover:-translate-y-1 transition-all duration-200">
             ${mediaHtml}
             <div class="p-5 flex-1 flex flex-col">
-              <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  ${avatarHtml}
-                  <div class="min-w-0">
-                    <div class="text-sm font-extrabold text-slate-800 truncate">${escapeHtml(prof.name)}</div>
-                    ${prof.bio ? `<div class="text-[11px] font-semibold text-orange-500 truncate">${escapeHtml(prof.bio)}</div>` : ''}
-                    <div class="text-[10px] font-semibold text-slate-400">${timeAgo(post.createdAt)}</div>
+                  ${renderAuthorAvatar(authorProfile.fullName, authorProfile.avatar, 'w-9 h-9 text-xs')}
+                  <div class="truncate">
+                    <div class="text-sm font-extrabold text-slate-700 truncate">${escapeHtml(authorProfile.fullName)}</div>
+                    <div class="text-[11px] font-semibold text-slate-400">${timeAgo(post.createdAt)}</div>
                   </div>
                 </div>
                 ${badge}
               </div>
-              <h3 class="font-heading font-extrabold text-base text-slate-800 line-clamp-2 cursor-pointer hover:text-orange-600 transition" onclick="openDetailModal('${post.id}')">
+
+              ${authorProfile.bio ? `<p class="text-[11px] font-semibold text-pink-500 bg-pink-50/70 px-3 py-1.5 rounded-xl mb-2.5 line-clamp-2">${escapeHtml(authorProfile.bio)}</p>` : ''}
+
+              <h3 class="font-heading font-extrabold text-base text-slate-800 line-clamp-2 cursor-pointer hover:text-orange-500 transition" onclick="openDetailModal('${escapeHtml(post.id)}')">
                 ${escapeHtml(post.title)}
               </h3>
               <p class="text-sm text-slate-500 font-medium mt-1.5 line-clamp-3 flex-1">${escapeHtml(post.content)}</p>
+
               <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                <button onclick="likePost('${post.id}')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-500 font-extrabold text-xs transition active:scale-90">
-                  <i class="fa-solid fa-heart"></i> <span>${post.likes || 0}</span>
+                <button type="button" onclick="likePost('${escapeHtml(post.id)}')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-500 font-extrabold text-xs transition active:scale-90">
+                  <i class="fa-solid fa-heart"></i>
+                  <span>${post.likes || 0}</span>
                 </button>
-                <button onclick="openDetailModal('${post.id}')" class="text-xs font-extrabold text-orange-500 hover:text-orange-600 flex items-center gap-1">
+                <button type="button" onclick="openDetailModal('${escapeHtml(post.id)}')" class="text-xs font-extrabold text-sky-500 hover:text-sky-600 flex items-center gap-1">
                   Xem chi tiết <i class="fa-solid fa-chevron-right text-[10px]"></i>
                 </button>
               </div>
@@ -1392,308 +1876,530 @@
           </article>
         `;
       }).join('');
-      hydrateVideoElements();
     };
 
     window.likePost = async function(id) {
-      const target = posts.find(p => p.id === id);
+      const target = posts.find((p) => p.id === id);
       if (!target) return;
       target.likes = (target.likes || 0) + 1;
-      if (useFirestore && !id.startsWith('local-')) {
-        await updateDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'posts', id), { likes: target.likes });
-      } else {
-        saveLocalState();
-        renderAll();
+      saveToStorage(STORAGE_POSTS_KEY, posts);
+      renderAll();
+
+      if (useFirestore && currentUser && !id.startsWith('local-')) {
+        try {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'posts', id), { likes: target.likes });
+        } catch (err) {
+          console.warn('Like update fallback:', err.message);
+        }
       }
     };
 
     window.openDetailModal = function(id) {
-      const post = posts.find(p => p.id === id);
+      const post = posts.find((p) => p.id === id);
       if (!post) return;
-      const prof = getAuthorProfile(post);
-      const avatarHtml = prof.avatar
-        ? `<img src="${escapeHtml(prof.avatar)}" class="w-11 h-11 rounded-full object-cover border-2 border-orange-200" />`
-        : `<div class="w-11 h-11 rounded-full bg-gradient-to-br from-orange-400 to-pink-300 text-white font-black flex items-center justify-center">${escapeHtml(prof.name[0].toUpperCase())}</div>`;
-
+      const authorProfile = getMemberProfileByPost(post);
       let mediaHtml = '';
-      if (post.type === 'image' && post.mediaUrl) {
-        mediaHtml = `<img src="${escapeHtml(post.mediaUrl)}" class="w-full max-h-96 object-cover rounded-2xl mb-4" />`;
-      } else if (post.type === 'video') {
-        mediaHtml = `<div class="aspect-video w-full rounded-2xl overflow-hidden bg-slate-900 mb-4">
-          <video controls playsinline webkit-playsinline preload="metadata" ${post.videoUrl ? `src="${escapeHtml(post.videoUrl)}"` : ''} data-media-id="${escapeHtml(post.mediaId || '')}" onerror="handleVideoError(this)" class="w-full h-full"></video>
-        </div>`;
+      if (post.type === 'video') {
+        mediaHtml = `<div class="rounded-2xl overflow-hidden mb-4">${renderVideoPlayerMarkup(post, 'aspect-video w-full')}</div>`;
+      } else if (post.type === 'image' && post.mediaUrl) {
+        mediaHtml = `<img src="${escapeHtml(post.mediaUrl)}" onerror="this.src='https://placehold.co/600x375/FFD1DC/EA580C?text=Carrot'" class="w-full max-h-80 object-cover rounded-2xl mb-4" />`;
       }
 
       document.getElementById('detailModalBody').innerHTML = `
-        <div class="flex items-center gap-3 mb-4">
-          ${avatarHtml}
-          <div>
-            <div class="font-extrabold text-slate-800">${escapeHtml(prof.name)}</div>
-            ${prof.bio ? `<div class="text-xs font-semibold text-orange-500">${escapeHtml(prof.bio)}</div>` : ''}
-            <div class="text-[11px] font-semibold text-slate-400">${timeAgo(post.createdAt)}</div>
+        <div class="flex items-start gap-3 mb-4 p-3 rounded-2xl bg-sky-50/70 border border-sky-100">
+          ${renderAuthorAvatar(authorProfile.fullName, authorProfile.avatar, 'w-11 h-11 text-sm')}
+          <div class="min-w-0">
+            <div class="font-extrabold text-slate-800">${escapeHtml(authorProfile.fullName)}</div>
+            <div class="text-xs font-semibold text-slate-400">${timeAgo(post.createdAt)}</div>
+            ${authorProfile.bio ? `<p class="text-xs font-semibold text-pink-600 mt-1">${escapeHtml(authorProfile.bio)}</p>` : ''}
           </div>
         </div>
         ${mediaHtml}
         <h3 class="font-heading font-black text-xl text-slate-800 mb-2">${escapeHtml(post.title)}</h3>
         <p class="text-sm text-slate-600 font-medium leading-relaxed whitespace-pre-line">${escapeHtml(post.content)}</p>
         <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
-          <button onclick="likePost('${post.id}'); openDetailModal('${post.id}')" class="px-4 py-2 rounded-2xl bg-pink-50 hover:bg-pink-100 text-pink-500 font-extrabold text-sm flex items-center gap-2 transition">
+          <button type="button" onclick="likePost('${escapeHtml(post.id)}'); openDetailModal('${escapeHtml(post.id)}')" class="px-4 py-2 rounded-2xl bg-pink-50 hover:bg-pink-100 text-pink-500 font-extrabold text-sm flex items-center gap-2 transition">
             <i class="fa-solid fa-heart"></i> Thả tim (${post.likes || 0})
           </button>
-          <button onclick="closeDetailModal()" class="px-4 py-2 rounded-2xl bg-slate-100 text-slate-600 font-bold text-sm">Đóng</button>
+          <button type="button" onclick="closeDetailModal()" class="px-4 py-2 rounded-2xl bg-slate-100 text-slate-600 font-bold text-sm">Đóng</button>
         </div>
       `;
       document.getElementById('detailModal').classList.remove('hidden');
-      hydrateVideoElements();
     };
     window.closeDetailModal = () => document.getElementById('detailModal').classList.add('hidden');
 
-    // -------------------- DONATE MODAL --------------------
     window.openDonateModal = () => document.getElementById('donateModal').classList.remove('hidden');
     window.closeDonateModal = () => document.getElementById('donateModal').classList.add('hidden');
+
     window.copyDonateNote = function() {
-      navigator.clipboard?.writeText(settings.donateNote || '');
+      const text = settings.donateNote || DEFAULT_SETTINGS.donateNote;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
       showToast('Đã sao chép thông tin Donate 💖');
     };
 
-    // -------------------- ADMIN / NƠI QTV --------------------
+    // -------------------- ADMIN & PERMISSIONS --------------------
+    function normalizePermissions(perms) {
+      return {
+        canApprove: Boolean(perms?.canApprove),
+        canDelete: Boolean(perms?.canDelete),
+        canEditSettings: Boolean(perms?.canEditSettings)
+      };
+    }
+
+    function hasPermission(perm) {
+      if (!currentAdminSession) return false;
+      if (currentAdminSession.isSuper) return true;
+      return Boolean(currentAdminSession.permissions?.[perm]);
+    }
+
+    async function persistSubAdmins() {
+      saveToStorage(STORAGE_ADMINS_KEY, subAdmins);
+      if (useFirestore && currentUser) {
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'admins'), { list: subAdmins });
+        } catch (err) {
+          console.warn('Firestore save admins fallback:', err.message);
+        }
+      }
+    }
+
     document.getElementById('pinForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const val = document.getElementById('pinInput').value.trim();
+
       if (val === SUPER_ADMIN_PIN) {
-        adminSession = { role: 'super', name: 'Super Admin', perms: { approve: true, delete: true, settings: true } };
-      } else {
-        const sub = subAdmins.find(a => a.pin === val);
-        if (sub) {
-          adminSession = { role: 'sub', name: sub.name, perms: sub.perms || { approve: true, delete: false, settings: false } };
-        }
-      }
-      if (adminSession) {
+        currentAdminSession = {
+          name: 'Super Admin',
+          isSuper: true,
+          permissions: { canApprove: true, canDelete: true, canEditSettings: true }
+        };
+        currentAdminSub = 'pending';
         document.getElementById('pinError').classList.add('hidden');
         document.getElementById('pinInput').value = '';
         renderAdmin();
-        showToast(`Chào mừng ${adminSession.name} ✨`);
-      } else {
-        document.getElementById('pinError').classList.remove('hidden');
+        showToast('Chào mừng Super Admin quay trở lại 🥕');
+        return;
       }
+
+      const matchedSub = subAdmins.find((a) => a.pin === val);
+      if (matchedSub) {
+        currentAdminSession = {
+          id: matchedSub.id,
+          name: matchedSub.name,
+          isSuper: false,
+          permissions: normalizePermissions(matchedSub.permissions)
+        };
+        currentAdminSub = 'pending';
+        document.getElementById('pinError').classList.add('hidden');
+        document.getElementById('pinInput').value = '';
+        renderAdmin();
+        showToast(`Xin chào Quản trị viên ${matchedSub.name} ✨`);
+        return;
+      }
+
+      document.getElementById('pinError').classList.remove('hidden');
     });
 
-    window.logoutAdmin = function() { adminSession = null; renderAdmin(); };
+    window.logoutAdmin = function() {
+      currentAdminSession = null;
+      currentAdminSub = 'pending';
+      renderAdmin();
+      showToast('Đã khóa khu vực Admin', 'info');
+    };
 
     window.setAdminSubTab = function(sub) {
+      if (sub === 'admins' && !currentAdminSession?.isSuper) return;
+      if (sub === 'settings' && !hasPermission('canEditSettings')) return;
       currentAdminSub = sub;
-      const map = {
-        pending: 'adminSubPending',
-        approved: 'adminSubApproved',
-        members: 'adminSubMembers',
-        admins: 'adminSubAdmins',
-        settings: 'adminSubSettings'
-      };
-      Object.values(map).forEach(id => {
-        document.getElementById(id).className = 'shrink-0 px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-50 transition';
-      });
-      const activeId = map[sub];
-      if (activeId) {
-        document.getElementById(activeId).className = 'shrink-0 px-4 py-2 rounded-xl text-sm font-bold bg-orange-500 text-white transition flex items-center gap-2';
-      }
       renderAdmin();
-    };
-
-    window.approvePost = async function(id) {
-      if (!adminSession?.perms?.approve) return showToast('Bạn không có quyền duyệt bài!', 'error');
-      const t = posts.find(p => p.id === id);
-      if (!t) return;
-      t.status = 'approved';
-      if (useFirestore && !id.startsWith('local-')) {
-        await updateDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'posts', id), { status: 'approved' });
-      } else { saveLocalState(); renderAll(); }
-      showToast('Đã duyệt bài lên Trang Chủ 🎉');
-    };
-    window.hidePost = async function(id) {
-      if (!adminSession?.perms?.approve) return showToast('Bạn không có quyền ẩn bài!', 'error');
-      const t = posts.find(p => p.id === id);
-      if (!t) return;
-      t.status = 'pending';
-      if (useFirestore && !id.startsWith('local-')) {
-        await updateDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'posts', id), { status: 'pending' });
-      } else { saveLocalState(); renderAll(); }
-      showToast('Đã chuyển bài về Chờ duyệt', 'info');
-    };
-    window.deletePost = async function(id) {
-      if (!adminSession?.perms?.delete) return showToast('Bạn không có quyền xóa bài!', 'error');
-      const t = posts.find(p => p.id === id);
-      if (t?.mediaId) deleteVideoFromIDB(t.mediaId);
-      posts = posts.filter(p => p.id !== id);
-      if (useFirestore && !id.startsWith('local-')) {
-        await deleteDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'posts', id));
-      } else { saveLocalState(); renderAll(); }
-      showToast('Đã xóa bài viết', 'info');
     };
 
     document.getElementById('addAdminForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (adminSession?.role !== 'super') return;
+      if (!currentAdminSession?.isSuper) {
+        showToast('Chỉ Super Admin mới có quyền thêm quản trị viên!', 'error');
+        return;
+      }
       const name = document.getElementById('newAdminName').value.trim();
       const pin = document.getElementById('newAdminPin').value.trim();
-      if (!/^\d{6}$/.test(pin) || pin === SUPER_ADMIN_PIN || subAdmins.some(a => a.pin === pin)) {
-        return showToast('Mã PIN phải gồm 6 chữ số và không trùng lặp!', 'error');
+      const permissions = {
+        canApprove: document.getElementById('permApprove').checked,
+        canDelete: document.getElementById('permDelete').checked,
+        canEditSettings: document.getElementById('permEditSettings').checked
+      };
+
+      if (!name || !/^\d{6}$/.test(pin)) {
+        showToast('Mã PIN phải gồm đúng 6 chữ số!', 'error');
+        return;
       }
-      const newAdm = {
+      if (pin === SUPER_ADMIN_PIN || subAdmins.some((a) => a.pin === pin)) {
+        showToast('Mã PIN này đã được sử dụng, hãy chọn mã khác!', 'error');
+        return;
+      }
+
+      subAdmins.push({
+        id: `adm-${Date.now()}`,
         name,
         pin,
-        perms: {
-          approve: document.getElementById('permApprove').checked,
-          delete: document.getElementById('permDelete').checked,
-          settings: document.getElementById('permSettings').checked
-        }
-      };
-      if (useFirestore) {
-        await addDoc(collection(db, 'artifacts', APP_ID, 'public', 'data', 'admins'), newAdm);
-      } else {
-        subAdmins.push({ id: `adm-${Date.now()}`, ...newAdm });
-        saveLocalState();
-        renderAdmin();
-      }
+        permissions,
+        createdAt: Date.now()
+      });
+
+      await persistSubAdmins();
       e.target.reset();
-      showToast('Đã thêm Quản trị viên phụ ✨');
+      document.getElementById('permApprove').checked = true;
+      showToast(`Đã thêm quản trị viên "${name}" thành công 🎉`);
+      renderAdmin();
     });
 
+    window.toggleAdminPermission = async function(id, permKey) {
+      if (!currentAdminSession?.isSuper) return;
+      const adm = subAdmins.find((a) => a.id === id);
+      if (!adm) return;
+      const perms = normalizePermissions(adm.permissions);
+      perms[permKey] = !perms[permKey];
+      adm.permissions = perms;
+      await persistSubAdmins();
+      showToast(`Đã cập nhật quyền cho "${adm.name}"`, 'info');
+      renderAdmin();
+    };
+
     window.removeSubAdmin = async function(id) {
-      if (adminSession?.role !== 'super') return;
-      subAdmins = subAdmins.filter(a => a.id !== id);
-      if (useFirestore && !id.startsWith('adm-')) {
-        await deleteDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'admins', id));
-      } else { saveLocalState(); renderAdmin(); }
-      showToast('Đã xóa Quản trị viên phụ', 'info');
+      if (!currentAdminSession?.isSuper) return;
+      subAdmins = subAdmins.filter((a) => a.id !== id);
+      await persistSubAdmins();
+      showToast('Đã xóa quản trị viên', 'info');
+      renderAdmin();
+    };
+
+    window.approvePost = async function(id) {
+      if (!hasPermission('canApprove')) {
+        showToast('Bạn không có quyền duyệt bài viết!', 'error');
+        return;
+      }
+      const target = posts.find((p) => p.id === id);
+      if (!target) return;
+      target.status = 'approved';
+      saveToStorage(STORAGE_POSTS_KEY, posts);
+      renderAll();
+      showToast('Đã duyệt bài lên Trang Chủ 🎉');
+
+      if (useFirestore && currentUser && !id.startsWith('local-')) {
+        try {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'posts', id), { status: 'approved' });
+        } catch (err) {
+          console.warn(err);
+        }
+      }
+    };
+
+    window.hidePost = async function(id) {
+      if (!hasPermission('canApprove')) {
+        showToast('Bạn không có quyền ẩn bài viết!', 'error');
+        return;
+      }
+      const target = posts.find((p) => p.id === id);
+      if (!target) return;
+      target.status = 'pending';
+      saveToStorage(STORAGE_POSTS_KEY, posts);
+      renderAll();
+      showToast('Đã chuyển bài về Chờ duyệt', 'info');
+
+      if (useFirestore && currentUser && !id.startsWith('local-')) {
+        try {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'posts', id), { status: 'pending' });
+        } catch (err) {
+          console.warn(err);
+        }
+      }
+    };
+
+    window.deletePost = async function(id) {
+      if (!hasPermission('canDelete')) {
+        showToast('Bạn không có quyền xóa bài viết!', 'error');
+        return;
+      }
+      const target = posts.find((p) => p.id === id);
+      if (target?.mediaId) {
+        await deleteVideoFromIndexedDB(target.mediaId);
+        const cached = videoUrlCache.get(target.mediaId);
+        if (cached) {
+          URL.revokeObjectURL(cached);
+          videoUrlCache.delete(target.mediaId);
+        }
+      }
+      posts = posts.filter((p) => p.id !== id);
+      saveToStorage(STORAGE_POSTS_KEY, posts);
+      renderAll();
+      showToast('Đã xóa bài viết', 'info');
+
+      if (useFirestore && currentUser && !id.startsWith('local-')) {
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'posts', id));
+        } catch (err) {
+          console.warn(err);
+        }
+      }
     };
 
     document.getElementById('settingsForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!adminSession?.perms?.settings) return showToast('Bạn không có quyền sửa cài đặt!', 'error');
+      if (!hasPermission('canEditSettings')) {
+        showToast('Bạn không có quyền chỉnh sửa Cài đặt Link!', 'error');
+        return;
+      }
       settings = {
         tiktok: document.getElementById('setTiktok').value.trim() || DEFAULT_SETTINGS.tiktok,
         fb: document.getElementById('setFb').value.trim() || DEFAULT_SETTINGS.fb,
         donate: document.getElementById('setDonate').value.trim() || DEFAULT_SETTINGS.donate,
         donateNote: document.getElementById('setDonateNote').value.trim() || DEFAULT_SETTINGS.donateNote
       };
+      saveToStorage(STORAGE_SETTINGS_KEY, settings);
       applySettingsToUI();
-      if (useFirestore) {
-        await setDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'settings', 'general'), settings);
-      } else { saveLocalState(); }
-      showToast('Đã lưu cài đặt liên kết 💖');
+
+      if (useFirestore && currentUser) {
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'general'), settings);
+        } catch (err) {
+          console.warn(err);
+        }
+      }
+      showToast('Đã lưu cài đặt liên kết thành công 💖');
     });
 
+    function renderAdminUsers() {
+      const listEl = document.getElementById('adminUsersList');
+      if (!listEl) return;
+      if (subAdmins.length === 0) {
+        listEl.innerHTML = `<div class="p-6 rounded-2xl border border-dashed border-slate-200 text-center text-sm font-bold text-slate-400">
+          Chưa có quản trị viên phụ nào.
+        </div>`;
+        return;
+      }
+
+      listEl.innerHTML = subAdmins.map((adm) => {
+        const perms = normalizePermissions(adm.permissions);
+        const toggleBtn = (key, label, active) => `
+          <button type="button" onclick="toggleAdminPermission('${escapeHtml(adm.id)}', '${key}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${active ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-50 text-slate-400 border-slate-200'}">
+            ${active ? '✓' : '✕'} ${label}
+          </button>
+        `;
+        return `
+          <div class="p-4 rounded-2xl border border-slate-100 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="font-heading font-extrabold text-slate-800">${escapeHtml(adm.name)}</div>
+              <div class="text-xs font-semibold text-slate-400">PIN: <span class="font-mono">${escapeHtml(adm.pin)}</span></div>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                ${toggleBtn('canApprove', 'Duyệt / Ẩn', perms.canApprove)}
+                ${toggleBtn('canDelete', 'Xóa bài', perms.canDelete)}
+                ${toggleBtn('canEditSettings', 'Sửa Link', perms.canEditSettings)}
+              </div>
+            </div>
+            <button type="button" onclick="removeSubAdmin('${escapeHtml(adm.id)}')"
+              class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs transition">
+              <i class="fa-solid fa-trash mr-1"></i> Xóa QTV
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAdminMembers() {
+      const tbody = document.getElementById('adminMembersTableBody');
+      const countPill = document.getElementById('adminMembersCountPill');
+      if (countPill) countPill.textContent = members.length;
+      if (!tbody) return;
+
+      if (members.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 font-bold">Chưa có thành viên nào đăng ký.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = members.map((m) => {
+        const memberPhone = normalizePhone(m.phone);
+        const postCount = posts.filter((p) =>
+          (p.memberId && p.memberId === m.id) ||
+          (p.authorPhone && normalizePhone(p.authorPhone) === memberPhone)
+        ).length;
+
+        return `
+          <tr class="hover:bg-sky-50/40 transition">
+            <td class="py-3 px-3 font-extrabold text-slate-800">
+              <div class="flex items-center gap-2.5">
+                ${renderAuthorAvatar(m.fullName, m.avatar, 'w-8 h-8 text-xs')}
+                <span>${escapeHtml(m.fullName)}</span>
+              </div>
+            </td>
+            <td class="py-3 px-3 font-mono font-bold text-slate-600">${escapeHtml(m.phone)}</td>
+            <td class="py-3 px-3 text-slate-600 font-medium max-w-xs">${escapeHtml(m.bio || '—')}</td>
+            <td class="py-3 px-3 text-slate-500 font-semibold">${formatDateVN(m.createdAt)}</td>
+            <td class="py-3 px-3 text-center">
+              <span class="px-2.5 py-1 rounded-full bg-orange-50 text-orange-600 font-extrabold text-xs">${postCount}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
     function renderAdmin() {
-      const unlocked = Boolean(adminSession);
-      document.getElementById('adminLockCard').classList.toggle('hidden', unlocked);
-      document.getElementById('adminDashboard').classList.toggle('hidden', !unlocked);
-      if (!unlocked) return;
+      const pendingCount = posts.filter((p) => p.status === 'pending').length;
+      const badge = document.getElementById('navPendingBadge');
+      if (badge) {
+        if (pendingCount > 0) {
+          badge.textContent = pendingCount;
+          badge.classList.remove('hidden');
+          badge.classList.add('inline-flex');
+        } else {
+          badge.classList.add('hidden');
+          badge.classList.remove('inline-flex');
+        }
+      }
 
-      document.getElementById('adminWhoName').textContent = adminSession.name;
-      document.getElementById('adminWhoRole').textContent = adminSession.role === 'super' ? 'Super Admin' : 'QTV Phụ';
+      const isUnlocked = Boolean(currentAdminSession);
+      document.getElementById('adminLockCard').classList.toggle('hidden', isUnlocked);
+      document.getElementById('adminDashboard').classList.toggle('hidden', !isUnlocked);
+      if (!isUnlocked) return;
 
-      const pendingCount = posts.filter(p => p.status === 'pending').length;
-      const approvedCount = posts.filter(p => p.status === 'approved').length;
-      const totalLikes = posts.reduce((s, p) => s + (p.likes || 0), 0);
+      const isSuper = Boolean(currentAdminSession.isSuper);
+      const canEditSettings = hasPermission('canEditSettings');
+
+      if (currentAdminSub === 'admins' && !isSuper) currentAdminSub = 'pending';
+      if (currentAdminSub === 'settings' && !canEditSettings) currentAdminSub = 'pending';
+
+      document.getElementById('currentAdminName').textContent = currentAdminSession.name;
+      const roleBadge = document.getElementById('currentAdminRoleBadge');
+      if (isSuper) {
+        roleBadge.textContent = 'Super Admin';
+        roleBadge.className = 'ml-1.5 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-700';
+      } else {
+        roleBadge.textContent = 'Quản trị viên';
+        roleBadge.className = 'ml-1.5 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-100 text-sky-700';
+      }
+
+      const approvedCount = posts.filter((p) => p.status === 'approved').length;
+      const totalLikes = posts.reduce((sum, p) => sum + (p.likes || 0), 0);
+
+      document.getElementById('statTotal').textContent = posts.length;
       document.getElementById('statPending').textContent = pendingCount;
       document.getElementById('statApproved').textContent = approvedCount;
-      document.getElementById('statMembers').textContent = users.length;
       document.getElementById('statLikes').textContent = totalLikes;
       document.getElementById('adminPendingCountPill').textContent = pendingCount;
+      document.getElementById('adminMembersCountPill').textContent = members.length;
 
-      document.getElementById('adminSubAdmins').classList.toggle('hidden', adminSession.role !== 'super');
-      document.getElementById('adminSubSettings').classList.toggle('hidden', !adminSession.perms.settings);
+      const bP = document.getElementById('adminSubPending');
+      const bA = document.getElementById('adminSubApproved');
+      const bS = document.getElementById('adminSubSettings');
+      const bM = document.getElementById('adminSubAdmins');
+      const bMem = document.getElementById('adminSubMembers');
+      const baseClass = 'px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-50 transition';
+
+      bP.className = currentAdminSub === 'pending'
+        ? 'px-4 py-2 rounded-xl text-sm font-bold bg-amber-400 text-white transition flex items-center gap-2'
+        : `${baseClass} flex items-center gap-2`;
+      bA.className = currentAdminSub === 'approved'
+        ? 'px-4 py-2 rounded-xl text-sm font-bold bg-emerald-500 text-white transition'
+        : baseClass;
+      bS.className = `${currentAdminSub === 'settings' ? 'px-4 py-2 rounded-xl text-sm font-bold bg-sky-500 text-white transition' : baseClass} ${canEditSettings ? '' : 'hidden'}`;
+      bM.className = `${currentAdminSub === 'admins' ? 'px-4 py-2 rounded-xl text-sm font-bold bg-pink-500 text-white transition' : baseClass} ${isSuper ? 'flex items-center gap-1.5' : 'hidden'}`;
+      bMem.className = currentAdminSub === 'members'
+        ? 'px-4 py-2 rounded-xl text-sm font-bold bg-orange-500 text-white transition flex items-center gap-1.5'
+        : `${baseClass} flex items-center gap-1.5`;
 
       const listEl = document.getElementById('adminListContainer');
-      const membersEl = document.getElementById('adminMembersPanel');
-      const adminsEl = document.getElementById('adminAdminsPanel');
-      const settingsEl = document.getElementById('adminSettingsPanel');
+      const settingsPanel = document.getElementById('adminSettingsPanel');
+      const managePanel = document.getElementById('adminManagePanel');
+      const membersPanel = document.getElementById('adminMembersPanel');
 
       listEl.classList.add('hidden');
-      membersEl.classList.add('hidden');
-      adminsEl.classList.add('hidden');
-      settingsEl.classList.add('hidden');
-
-      if (currentAdminSub === 'members') {
-        membersEl.classList.remove('hidden');
-        const tbody = document.getElementById('adminMembersTableBody');
-        tbody.innerHTML = users.length === 0
-          ? `<tr><td colspan="4" class="py-8 text-center text-slate-400 font-bold">Chưa có thành viên nào đăng ký.</td></tr>`
-          : users.map(u => `
-            <tr class="border-b border-slate-50 hover:bg-orange-50/40">
-              <td class="py-3 px-2 font-bold text-slate-800 flex items-center gap-2">
-                ${u.avatar ? `<img src="${escapeHtml(u.avatar)}" class="w-8 h-8 rounded-full object-cover" />` : `<div class="w-8 h-8 rounded-full bg-orange-200 text-orange-700 text-xs font-black flex items-center justify-center">${escapeHtml((u.name||'U')[0].toUpperCase())}</div>`}
-                <span>${escapeHtml(u.name)}</span>
-              </td>
-              <td class="py-3 px-2 font-semibold text-slate-600">${escapeHtml(u.phone)}</td>
-              <td class="py-3 px-2 text-xs text-slate-500">${escapeHtml(u.bio || '—')}</td>
-              <td class="py-3 px-2 text-xs text-slate-400">${timeAgo(u.createdAt)}</td>
-            </tr>
-          `).join('');
-        return;
-      }
-
-      if (currentAdminSub === 'admins' && adminSession.role === 'super') {
-        adminsEl.classList.remove('hidden');
-        document.getElementById('subAdminsList').innerHTML = subAdmins.length === 0
-          ? `<div class="text-sm text-slate-400 font-bold">Chưa có quản trị viên phụ nào.</div>`
-          : subAdmins.map(a => `
-            <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl bg-orange-50/60 border border-orange-100">
-              <div>
-                <div class="font-extrabold text-slate-800">${escapeHtml(a.name)} <span class="text-xs font-semibold text-slate-400 ml-1">(PIN: ${escapeHtml(a.pin)})</span></div>
-                <div class="flex gap-1.5 mt-1 text-[11px] font-bold">
-                  ${a.perms?.approve ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Duyệt/Ẩn</span>' : ''}
-                  ${a.perms?.delete ? '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">Xóa bài</span>' : ''}
-                  ${a.perms?.settings ? '<span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">Sửa Link</span>' : ''}
-                </div>
-              </div>
-              <button onclick="removeSubAdmin('${a.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">Xóa</button>
-            </div>
-          `).join('');
-        return;
-      }
+      settingsPanel.classList.add('hidden');
+      managePanel.classList.add('hidden');
+      membersPanel.classList.add('hidden');
 
       if (currentAdminSub === 'settings') {
-        settingsEl.classList.remove('hidden');
+        settingsPanel.classList.remove('hidden');
+        return;
+      }
+
+      if (currentAdminSub === 'admins') {
+        managePanel.classList.remove('hidden');
+        renderAdminUsers();
+        return;
+      }
+
+      if (currentAdminSub === 'members') {
+        membersPanel.classList.remove('hidden');
+        renderAdminMembers();
         return;
       }
 
       listEl.classList.remove('hidden');
-      const filtered = posts.filter(p => p.status === currentAdminSub);
+      const filtered = posts.filter((p) => p.status === currentAdminSub);
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="bg-white rounded-3xl p-10 text-center border border-dashed border-slate-200 text-slate-400 font-bold">Không có bài viết nào trong mục này ✨</div>`;
+        listEl.innerHTML = `<div class="bg-white rounded-3xl p-10 text-center border border-dashed border-slate-200 text-slate-400 font-bold">
+          Chưa có bài viết nào trong mục này ✨
+        </div>`;
         return;
       }
-      listEl.innerHTML = filtered.map(post => {
-        const prof = getAuthorProfile(post);
+
+      const canApprove = hasPermission('canApprove');
+      const canDelete = hasPermission('canDelete');
+
+      listEl.innerHTML = filtered.map((post) => {
+        const profile = getMemberProfileByPost(post);
         let thumb = '';
         if (post.type === 'image' && post.mediaUrl) {
-          thumb = `<img src="${escapeHtml(post.mediaUrl)}" class="w-full sm:w-44 h-32 object-cover rounded-2xl border border-slate-100 shrink-0" />`;
+          thumb = `<img src="${escapeHtml(post.mediaUrl)}" onerror="this.src='https://placehold.co/240x160/FFD1DC/EA580C?text=IMG'" class="w-full sm:w-44 h-32 object-cover rounded-2xl border border-slate-100 shrink-0" />`;
         } else if (post.type === 'video') {
-          thumb = `<div class="w-full sm:w-44 h-32 rounded-2xl overflow-hidden bg-slate-900 shrink-0">
-            <video controls playsinline webkit-playsinline preload="metadata" ${post.videoUrl ? `src="${escapeHtml(post.videoUrl)}"` : ''} data-media-id="${escapeHtml(post.mediaId || '')}" onerror="handleVideoError(this)" class="w-full h-full"></video>
-          </div>`;
+          thumb = `<div class="w-full sm:w-44 h-32 rounded-2xl overflow-hidden bg-slate-900 shrink-0">${renderVideoPlayerMarkup(post, 'w-full h-full')}</div>`;
         }
+
+        const actions = currentAdminSub === 'pending'
+          ? `
+            ${canApprove ? `<button type="button" onclick="approvePost('${escapeHtml(post.id)}')" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-check"></i> Duyệt bài
+            </button>` : ''}
+            ${canDelete ? `<button type="button" onclick="deletePost('${escapeHtml(post.id)}')" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-trash"></i> Từ chối / Xóa
+            </button>` : ''}
+            ${(!canApprove && !canDelete) ? '<span class="text-xs font-bold text-slate-400">Chế độ chỉ xem</span>' : ''}
+          `
+          : `
+            ${canApprove ? `<button type="button" onclick="hidePost('${escapeHtml(post.id)}')" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold text-xs flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-eye-slash"></i> Ẩn / Chờ duyệt lại
+            </button>` : ''}
+            ${canDelete ? `<button type="button" onclick="deletePost('${escapeHtml(post.id)}')" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-trash"></i> Xóa vĩnh viễn
+            </button>` : ''}
+            ${(!canApprove && !canDelete) ? '<span class="text-xs font-bold text-slate-400">Chế độ chỉ xem</span>' : ''}
+          `;
+
         return `
           <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-100 shadow-sm flex flex-col sm:flex-row gap-4">
             ${thumb}
             <div class="flex-1 min-w-0">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-sm font-black text-slate-800">${escapeHtml(prof.name)} ${prof.bio ? `<span class="text-xs font-semibold text-orange-500 ml-1">· ${escapeHtml(prof.bio)}</span>` : ''}</span>
+                <div class="flex items-center gap-2.5 min-w-0">
+                  ${renderAuthorAvatar(profile.fullName, profile.avatar, 'w-8 h-8 text-xs')}
+                  <div class="min-w-0">
+                    <span class="text-sm font-black text-slate-800">${escapeHtml(profile.fullName)}</span>
+                    ${profile.bio ? `<div class="text-[11px] font-medium text-pink-500 truncate">${escapeHtml(profile.bio)}</div>` : ''}
+                  </div>
+                </div>
                 <span class="text-xs font-semibold text-slate-400">${timeAgo(post.createdAt)}</span>
               </div>
-              <h4 class="font-heading font-extrabold text-base text-orange-600 mt-1">${escapeHtml(post.title)}</h4>
+              <h4 class="font-heading font-extrabold text-base text-sky-700 mt-1.5">${escapeHtml(post.title)}</h4>
               <p class="text-sm text-slate-500 font-medium mt-1">${escapeHtml(post.content)}</p>
-              <div class="mt-4 flex flex-wrap items-center gap-2">
-                ${currentAdminSub === 'pending' && adminSession.perms.approve ? `<button onclick="approvePost('${post.id}')" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs"><i class="fa-solid fa-check mr-1"></i>Duyệt bài</button>` : ''}
-                ${currentAdminSub === 'approved' && adminSession.perms.approve ? `<button onclick="hidePost('${post.id}')" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold text-xs"><i class="fa-solid fa-eye-slash mr-1"></i>Ẩn bài</button>` : ''}
-                ${adminSession.perms.delete ? `<button onclick="deletePost('${post.id}')" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs"><i class="fa-solid fa-trash mr-1"></i>Xóa</button>` : ''}
-              </div>
+              <div class="mt-4 flex flex-wrap items-center gap-2">${actions}</div>
             </div>
           </div>
         `;
       }).join('');
-      hydrateVideoElements();
     }
 
     function renderAll() {
@@ -1701,13 +2407,38 @@
       renderAdmin();
     }
 
-    // Boot
-    createPetals();
-    loadLocalState();
-    applySettingsToUI();
-    updateMemberUI();
-    renderAll();
-    initFirebase();
+    // -------------------- BOOT --------------------
+    function bindSecretAdminShortcuts() {
+      const trigger = document.getElementById('footerSecretTrigger');
+      if (trigger) {
+        trigger.addEventListener('click', () => {
+          secretTapCount += 1;
+          clearTimeout(secretTapTimer);
+          secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 900);
+          if (secretTapCount >= 3) {
+            secretTapCount = 0;
+            switchTab('admin');
+          }
+        });
+      }
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+          e.preventDefault();
+          switchTab('admin');
+        }
+      });
+    }
+
+    async function bootApp() {
+      bindSecretAdminShortcuts();
+      createPetals();
+      applySettingsToUI();
+      syncAuthUI();
+      await hydrateVideoUrls(posts);
+      renderAll();
+      initFirebase();
+    }
+    bootApp();
   </script>
 </body>
 </html>
